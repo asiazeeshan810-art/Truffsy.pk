@@ -160,9 +160,9 @@ export const menuCategories: MenuCategory[] = [
     name: "Mojitos",
     icon: "🍹",
     items: [
-      { id: "mj1", name: "Blueberry Mojito", price: "399", category: "Mojitos", description: "Fresh mint and blueberry — a classic remix" },
-      { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Tropical passion fruit mojito refresh" },
-      { id: "mj3", name: "Raspberry Mojito", price: "399", category: "Mojitos", description: "Tangy raspberry with mint and lime" },
+      { id: "mj1", name: "Blueberry Mojito", price: "399", category: "Mojitos", description: "Fresh mint and blueberry — a classic remix", image: "/menu-blueberry-mojito.png" },
+      { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Tropical passion fruit mojito refresh", image: "/menu-passion-fruit-mojito.png" },
+      { id: "mj3", name: "Raspberry Mojito", price: "399", category: "Mojitos", description: "Tangy raspberry with mint and lime", image: "/menu-raspberry-mojito.png" },
     ]
   },
   {
@@ -199,5 +199,5 @@ export const featuredItems: MenuItem[] = [
   { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection" },
   { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony" },
   { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Crispy fries loaded with premium toppings, cheese drizzle, and signature sauces", image: "/menu-prime-loaded-fries.png" },
-  { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Vibrant tropical passion fruit blended with fresh mint and lime for the perfect refresh" },
+  { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Vibrant tropical passion fruit blended with fresh mint and lime for the perfect refresh", image: "/menu-passion-fruit-mojito.png" },
 ];
