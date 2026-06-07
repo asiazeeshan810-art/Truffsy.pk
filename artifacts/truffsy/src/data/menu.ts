@@ -21,9 +21,9 @@ export const menuCategories: MenuCategory[] = [
     name: "Starters",
     icon: "🥪",
     items: [
-      { id: "s1", name: "Club Sandwich", price: "599", category: "Starters", description: "Premium layered club sandwich with fresh ingredients" },
-      { id: "s2", name: "Flip Strips", price: "599", category: "Starters", description: "Crispy golden strips with signature dipping sauce" },
-      { id: "s3", name: "Quesadilla", price: "599", category: "Starters", description: "Loaded quesadilla with melted cheese and fillings" },
+      { id: "s1", name: "Club Sandwich", price: "599", category: "Starters", description: "Premium layered club sandwich with fresh ingredients", image: "/menu-club-sandwich.png" },
+      { id: "s2", name: "Flip Strips", price: "599", category: "Starters", description: "Crispy golden strips with signature dipping sauce", image: "/menu-flip-strips.png" },
+      { id: "s3", name: "Quesadilla", price: "599", category: "Starters", description: "Loaded quesadilla with melted cheese and fillings", image: "/menu-quesadilla.png" },
     ]
   },
   {
@@ -31,8 +31,8 @@ export const menuCategories: MenuCategory[] = [
     name: "Pasta",
     icon: "🍝",
     items: [
-      { id: "p1", name: "Alfredo Royal", price: "1099", category: "Pasta", description: "Rich creamy Alfredo sauce over perfectly cooked pasta" },
-      { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Luxurious Alfredo elevated with premium truffle" },
+      { id: "p1", name: "Alfredo Royal", price: "1099", category: "Pasta", description: "Rich creamy Alfredo sauce over perfectly cooked pasta", image: "/menu-alfredo-royal.png" },
+      { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Luxurious Alfredo elevated with premium truffle", image: "/menu-truffle-alfredo.png" },
     ]
   },
   {
@@ -59,8 +59,8 @@ export const menuCategories: MenuCategory[] = [
     name: "Wraps",
     icon: "🌯",
     items: [
-      { id: "wr1", name: "Chicken Garlic Wrap", price: "499", category: "Wraps", description: "Juicy chicken with roasted garlic in a soft wrap" },
-      { id: "wr2", name: "Cajun Chicken Wrap", price: "499", category: "Wraps", description: "Spiced Cajun chicken with fresh greens" },
+      { id: "wr1", name: "Chicken Garlic Wrap", price: "499", category: "Wraps", description: "Juicy chicken with roasted garlic in a soft wrap", image: "/menu-garlic-wrap.png" },
+      { id: "wr2", name: "Cajun Chicken Wrap", price: "499", category: "Wraps", description: "Spiced Cajun chicken with fresh greens", image: "/menu-cajun-wrap.png" },
     ]
   },
   {
@@ -69,7 +69,7 @@ export const menuCategories: MenuCategory[] = [
     icon: "🍔",
     items: [
       { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger with truffle sauce — the crown jewel" },
-      { id: "bb2", name: "Prime Melt", price: "829", category: "Beef Burgers", description: "Premium beef patty with melted cheese blend" },
+      { id: "bb2", name: "Prime Melt", price: "829", category: "Beef Burgers", description: "Premium beef patty with melted cheese blend", image: "/menu-prime-melt.png" },
       { id: "bb3", name: "Smock Melt", price: "829", category: "Beef Burgers", description: "Smoky beef patty with bold toppings" },
     ]
   },
@@ -195,7 +195,7 @@ export const menuCategories: MenuCategory[] = [
 
 export const featuredItems: MenuItem[] = [
   { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger crowned with premium truffle sauce and aged cheese — the pinnacle of TRUFFSY craftsmanship" },
-  { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Silky Alfredo pasta elevated with premium black truffle — an indulgence unlike any other" },
+  { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Silky Alfredo pasta elevated with premium black truffle — an indulgence unlike any other", image: "/menu-truffle-alfredo.png" },
   { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection" },
   { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony" },
   { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Crispy fries loaded with premium toppings, cheese drizzle, and signature sauces", image: "/menu-prime-loaded-fries.png" },
