@@ -140,8 +140,8 @@ export const menuCategories: MenuCategory[] = [
     icon: "🥤",
     items: [
       { id: "sh1", name: "Blueberry Shake", price: "499", category: "Shakes", description: "Thick blueberry goodness in every sip", image: "/menu-blueberry-shake.png" },
-      { id: "sh2", name: "Strawberry Shake", price: "499", category: "Shakes", description: "Fresh strawberry blended to perfection" },
-      { id: "sh3", name: "Vanilla Ice Cream Shake", price: "499", category: "Shakes", description: "Classic vanilla cream shake" },
+      { id: "sh2", name: "Strawberry Shake", price: "499", category: "Shakes", description: "Fresh strawberry blended to perfection", image: "/menu-strawberry-shake.png" },
+      { id: "sh3", name: "Vanilla Ice Cream Shake", price: "499", category: "Shakes", description: "Classic vanilla cream shake", image: "/menu-vanilla-shake.png" },
       { id: "sh4", name: "Caramel Crunch", price: "499", category: "Shakes", description: "Caramel shake with a satisfying crunch", image: "/menu-caramel-crunch.png" },
     ]
   },
