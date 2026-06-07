@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
 import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useState } from "react";
@@ -7,6 +8,7 @@ import Checkout from "./Checkout";
 export default function Cart() {
   const { items, isOpen, setIsOpen, removeItem, updateQty, total, count } = useCart();
   const [showCheckout, setShowCheckout] = useState(false);
+  const [, setLocation] = useLocation();
 
   return (
     <>
@@ -57,8 +59,7 @@ export default function Cart() {
                     <button
                       onClick={() => {
                         setIsOpen(false);
-                        const el = document.querySelector("#menu");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                        setLocation("/menu");
                       }}
                       className="btn-white px-6 py-3 rounded-full font-semibold text-sm cursor-pointer"
                     >

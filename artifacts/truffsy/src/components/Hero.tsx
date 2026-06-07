@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
 import { useCart } from "@/context/CartContext";
 import { useState, useEffect } from "react";
 
@@ -94,6 +95,7 @@ function CornerImage({
 
 export default function Hero() {
   const { setIsOpen } = useCart();
+  const [, setLocation] = useLocation();
   const [steps, setSteps] = useState([0, 0, 0, 0]);
   const [ready, setReady] = useState(false);
 
@@ -248,16 +250,16 @@ export default function Hero() {
           >
             Order Now →
           </motion.button>
-          <motion.a
+          <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            href="#menu"
+            onClick={() => setLocation("/menu")}
             className="btn-outline-white"
-            style={{ fontSize: "clamp(0.9rem, 2.3vw, 1.05rem)", padding: "14px 34px" }}
+            style={{ fontSize: "clamp(0.9rem, 2.3vw, 1.05rem)", padding: "14px 34px", cursor: "pointer" }}
           >
             Explore Menu
-          </motion.a>
+          </motion.button>
         </motion.div>
 
         {/* Stats */}

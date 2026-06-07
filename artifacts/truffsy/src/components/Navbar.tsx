@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
 import { ShoppingCart, Menu, X, Phone } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
   const { count, setIsOpen } = useCart();
+  const [location, setLocation] = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -15,17 +17,15 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { label: "Home", href: "#home" },
-    { label: "Menu", href: "#menu" },
-    { label: "Our Story", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "Menu", href: "/menu" },
+    { label: "Our Story", href: "/story" },
+    { label: "Contact", href: "/contact" },
   ];
 
-  const scrollTo = (href: string) => {
+  const navigate = (href: string) => {
     setMobileOpen(false);
-    if (href === "#home") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    setLocation(href);
   };
 
   return (
@@ -41,7 +41,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <button onClick={() => scrollTo("#home")} className="flex items-center gap-2.5 group cursor-pointer">
+          <button onClick={() => navigate("/")} className="flex items-center gap-2.5 group cursor-pointer">
             <img
               src="/logo-icon.jpg"
               alt="TRUFFSY"
@@ -55,10 +55,18 @@ export default function Navbar() {
             {links.map(link => (
               <button
                 key={link.href}
-                onClick={() => scrollTo(link.href)}
-                className="text-white/85 hover:text-white transition-colors duration-200 text-sm font-medium cursor-pointer"
+                onClick={() => navigate(link.href)}
+                className={`relative transition-colors duration-200 text-sm font-medium cursor-pointer ${
+                  location === link.href ? "text-white" : "text-white/85 hover:text-white"
+                }`}
               >
                 {link.label}
+                {location === link.href && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-white"
+                  />
+                )}
               </button>
             ))}
           </div>
@@ -112,8 +120,10 @@ export default function Navbar() {
             {links.map(link => (
               <button
                 key={link.href}
-                onClick={() => scrollTo(link.href)}
-                className="text-white text-base font-medium py-3 px-4 rounded-xl hover:bg-white/10 transition-colors text-left cursor-pointer"
+                onClick={() => navigate(link.href)}
+                className={`text-base font-medium py-3 px-4 rounded-xl transition-colors text-left cursor-pointer ${
+                  location === link.href ? "text-white bg-white/15" : "text-white hover:bg-white/10"
+                }`}
               >
                 {link.label}
               </button>

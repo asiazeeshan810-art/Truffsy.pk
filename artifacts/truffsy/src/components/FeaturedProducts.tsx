@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLocation } from "wouter";
 import { Plus, ArrowRight } from "lucide-react";
 import { featuredItems } from "@/data/menu";
 import { useCart } from "@/context/CartContext";
@@ -20,6 +21,7 @@ const categoryIcons: Record<string, string> = {
 };
 
 export default function FeaturedProducts() {
+  const [, setLocation] = useLocation();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const { addItem, setIsOpen } = useCart();
@@ -48,8 +50,8 @@ export default function FeaturedProducts() {
               </h2>
             </div>
             <button
-              onClick={() => { const el = document.querySelector("#menu"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
-              className="btn-white px-6 py-3 rounded-full text-sm flex items-center gap-2"
+              onClick={() => setLocation("/menu")}
+              className="btn-white px-6 py-3 rounded-full text-sm flex items-center gap-2 cursor-pointer"
             >
               View Full Menu <ArrowRight size={14} />
             </button>

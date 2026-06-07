@@ -1,5 +1,6 @@
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useLocation } from "wouter";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -55,6 +56,7 @@ function RevealImage({
 }
 
 export default function About() {
+  const [, setLocation] = useLocation();
   const headRef = useRef(null);
   const headIn = useInView(headRef, { once: true, margin: "-80px" });
 
@@ -215,9 +217,9 @@ export default function About() {
           <p className="text-white/70 italic" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.2rem, 3.5vw, 2rem)" }}>
             "Every bite tells a story. Every sip, a memory."
           </p>
-          <a href="#menu" className="btn-white inline-block mt-7" style={{ padding: "14px 36px" }}>
+          <button onClick={() => setLocation("/menu")} className="btn-white inline-block mt-7" style={{ padding: "14px 36px", cursor: "pointer" }}>
             Explore the Menu →
-          </a>
+          </button>
         </motion.div>
       </div>
     </section>

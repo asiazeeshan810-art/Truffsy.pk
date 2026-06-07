@@ -1,11 +1,8 @@
+import { useLocation } from "wouter";
 import { MessageCircle, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
-  const scrollTo = (href: string) => {
-    if (href === "#home") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const [, setLocation] = useLocation();
 
   return (
     <footer className="relative pt-16 pb-8 overflow-hidden" style={{ background: "var(--t-footer)" }}>
@@ -34,10 +31,10 @@ export default function Footer() {
           <div>
             <p className="text-white font-semibold text-sm tracking-wider uppercase mb-5">Quick Links</p>
             <div className="space-y-3">
-              {[["Home", "#home"], ["Menu", "#menu"], ["Our Story", "#about"], ["Gallery", "#gallery"], ["Contact", "#contact"]].map(([label, href]) => (
+              {[["Home", "/"], ["Menu", "/menu"], ["Our Story", "/story"], ["Contact", "/contact"]].map(([label, href]) => (
                 <button
                   key={href}
-                  onClick={() => scrollTo(href)}
+                  onClick={() => setLocation(href)}
                   className="block text-white/45 hover:text-white/80 transition-colors text-sm cursor-pointer"
                 >
                   {label}
@@ -69,7 +66,7 @@ export default function Footer() {
               Browse our menu and place your order directly via WhatsApp. Cash on Delivery.
             </p>
             <button
-              onClick={() => window.open("https://wa.me/923092020200", "_blank")}
+              onClick={() => setLocation("/menu")}
               className="flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm cursor-pointer transition-all hover:opacity-90"
               style={{ background: "linear-gradient(135deg, #25D366, #128C7E)", boxShadow: "0 4px 16px rgba(37,211,102,0.25)" }}
             >
