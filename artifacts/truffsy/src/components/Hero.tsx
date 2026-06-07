@@ -133,27 +133,6 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        {/* Logo mark */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease, delay: 0.65 }}
-          className="mb-5"
-        >
-          <img
-            src="/logo-icon.jpg"
-            alt="TRUFFSY"
-            style={{
-              width: "clamp(64px, 14vw, 96px)",
-              height: "clamp(64px, 14vw, 96px)",
-              borderRadius: "50%",
-              border: "3px solid rgba(255,255,255,0.35)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
-              objectFit: "cover",
-            }}
-          />
-        </motion.div>
-
         {/* Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
