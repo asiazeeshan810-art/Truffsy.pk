@@ -50,7 +50,7 @@ export default function Hero() {
       <div className="blob w-[600px] h-[600px] bg-white top-[-100px] right-[-100px]" />
       <div className="blob w-[400px] h-[400px] bg-white bottom-[-50px] left-[-100px]" />
 
-      <div className="max-w-7xl mx-auto px-6 pt-28 pb-16 w-full">
+      <div className="max-w-7xl mx-auto px-6 pt-36 pb-16 w-full">
         <div className="grid lg:grid-cols-2 gap-8 items-center">
 
           {/* Left Content */}
