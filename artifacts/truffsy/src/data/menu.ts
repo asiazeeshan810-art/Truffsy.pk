@@ -89,7 +89,7 @@ export const menuCategories: MenuCategory[] = [
     icon: "🍟",
     items: [
       { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Loaded with toppings, cheese, and signature sauces", image: "/menu-prime-loaded-fries.png" },
-      { id: "f2", name: "Garlic Butter Fries", price: "499", category: "Fries", description: "Tossed in rich garlic butter perfection" },
+      { id: "f2", name: "Garlic Butter Fries", price: "499", category: "Fries", description: "Tossed in rich garlic butter perfection", image: "/menu-garlic-fries.png" },
       { id: "f3", name: "Classic Fries", price: "379", category: "Fries", description: "Crispy golden classic fries done right", image: "/menu-classic-fries.png" },
     ]
   },
@@ -98,8 +98,8 @@ export const menuCategories: MenuCategory[] = [
     name: "Hot Coffee",
     icon: "☕",
     items: [
-      { id: "hc1", name: "Cappuccino", price: "399", priceAlt: "549", category: "Hot Coffee", description: "Perfectly balanced espresso with velvety milk foam" },
-      { id: "hc2", name: "Café Latte", price: "399", priceAlt: "549", category: "Hot Coffee", description: "Smooth espresso with steamed silk milk" },
+      { id: "hc1", name: "Cappuccino", price: "399", priceAlt: "549", category: "Hot Coffee", description: "Perfectly balanced espresso with velvety milk foam", image: "/menu-cappuccino.png" },
+      { id: "hc2", name: "Café Latte", price: "399", priceAlt: "549", category: "Hot Coffee", description: "Smooth espresso with steamed silk milk", image: "/menu-cafe-latte.png" },
       { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut meets premium espresso" },
       { id: "hc4", name: "Caramel Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Sweet caramel drizzled over lush espresso" },
       { id: "hc5", name: "Vanilla Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Soft vanilla essence with bold espresso" },
@@ -107,8 +107,8 @@ export const menuCategories: MenuCategory[] = [
       { id: "hc7", name: "Hot Chocolate", price: "299", priceAlt: "349", category: "Hot Coffee", description: "Rich Belgian-style hot chocolate" },
       { id: "hc8", name: "White Mocha", price: "349", priceAlt: "499", category: "Hot Coffee", description: "Creamy white chocolate meets espresso" },
       { id: "hc9", name: "Americano", price: "299", priceAlt: "399", category: "Hot Coffee", description: "Bold and smooth black coffee classic" },
-      { id: "hc10", name: "Espresso Single", price: "199", category: "Hot Coffee", description: "Pure concentrated espresso shot" },
-      { id: "hc11", name: "Espresso Double", price: "249", category: "Hot Coffee", description: "Double the intensity, double the pleasure" },
+      { id: "hc10", name: "Espresso Single", price: "199", category: "Hot Coffee", description: "Pure concentrated espresso shot", image: "/menu-espresso.png" },
+      { id: "hc11", name: "Espresso Double", price: "249", category: "Hot Coffee", description: "Double the intensity, double the pleasure", image: "/menu-espresso.png" },
     ]
   },
   {
