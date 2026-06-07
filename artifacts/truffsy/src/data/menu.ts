@@ -5,6 +5,7 @@ export interface MenuItem {
   priceAlt?: string;
   category: string;
   description?: string;
+  image?: string;
 }
 
 export interface MenuCategory {

@@ -10,7 +10,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] as const } },
 };
 
-function MenuItemCard({ item }: { item: MenuItem }) {
+function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
 
@@ -29,6 +29,16 @@ function MenuItemCard({ item }: { item: MenuItem }) {
       transition={{ duration: 0.28 }}
       className="t-card p-4 flex items-center gap-4 group"
     >
+      <div
+        className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center"
+        style={{ background: "rgba(0,0,0,0.18)" }}
+      >
+        {item.image ? (
+          <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
+        ) : (
+          <span className="text-3xl">{icon}</span>
+        )}
+      </div>
       <div className="flex-1 min-w-0">
         <h4 className="text-white font-semibold text-sm truncate">{item.name}</h4>
         {item.description && (
@@ -133,7 +143,7 @@ export default function Menu() {
                 ) : (
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     <AnimatePresence>
-                      {filtered.map(item => <MenuItemCard key={item.id} item={item} />)}
+                      {filtered.map(item => <MenuItemCard key={item.id} item={item} icon={current?.icon ?? "🍽️"} />)}
                     </AnimatePresence>
                   </div>
                 )}
