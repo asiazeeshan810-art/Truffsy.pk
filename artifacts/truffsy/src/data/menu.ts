@@ -127,11 +127,11 @@ export const menuCategories: MenuCategory[] = [
     name: "Tea",
     icon: "🫖",
     items: [
-      { id: "t1", name: "Karak Tea", price: "149", category: "Tea", description: "Strong spiced milk tea — Islamabad's favorite" },
-      { id: "t2", name: "Creamy Tea", price: "199", category: "Tea", description: "Velvety smooth tea with rich cream" },
-      { id: "t3", name: "Green Tea", price: "99", category: "Tea", description: "Refreshing premium green tea" },
-      { id: "t4", name: "Peach Ice Tea", price: "399", category: "Tea", description: "Chilled peach-infused tea perfection" },
-      { id: "t5", name: "Mint Margarita", price: "399", category: "Tea", description: "Cool mint refresher with a citrus twist" },
+      { id: "t1", name: "Karak Tea", price: "149", category: "Tea", description: "Strong spiced milk tea — Islamabad's favorite", image: "/menu-karak-tea.png" },
+      { id: "t2", name: "Creamy Tea", price: "199", category: "Tea", description: "Velvety smooth tea with rich cream", image: "/menu-creamy-tea.png" },
+      { id: "t3", name: "Green Tea", price: "99", category: "Tea", description: "Refreshing premium green tea", image: "/menu-green-tea.png" },
+      { id: "t4", name: "Peach Ice Tea", price: "399", category: "Tea", description: "Chilled peach-infused tea perfection", image: "/menu-peach-ice-tea.png" },
+      { id: "t5", name: "Mint Margarita", price: "399", category: "Tea", description: "Cool mint refresher with a citrus twist", image: "/menu-mint-margarita.png" },
     ]
   },
   {
