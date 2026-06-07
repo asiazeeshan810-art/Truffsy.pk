@@ -117,9 +117,9 @@ export const menuCategories: MenuCategory[] = [
     icon: "🧋",
     items: [
       { id: "cc1", name: "Spanish Latte", price: "499", category: "Cold Coffee", description: "Chilled espresso with sweet condensed milk", image: "/menu-spanish-latte.png" },
-      { id: "cc2", name: "Vanilla Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced vanilla espresso — silky and refreshing" },
-      { id: "cc3", name: "Caramel Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced caramel espresso delight" },
-      { id: "cc4", name: "Hazelnut Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced hazelnut espresso — bold and nutty" },
+      { id: "cc2", name: "Vanilla Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced vanilla espresso — silky and refreshing", image: "/menu-vanilla-latte-cold.png" },
+      { id: "cc3", name: "Caramel Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced caramel espresso delight", image: "/menu-caramel-latte-cold.png" },
+      { id: "cc4", name: "Hazelnut Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced hazelnut espresso — bold and nutty", image: "/menu-hazelnut-latte-cold.png" },
     ]
   },
   {
