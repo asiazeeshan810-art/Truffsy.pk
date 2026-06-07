@@ -88,9 +88,9 @@ export const menuCategories: MenuCategory[] = [
     name: "Fries",
     icon: "🍟",
     items: [
-      { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Loaded with toppings, cheese, and signature sauces" },
+      { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Loaded with toppings, cheese, and signature sauces", image: "/menu-prime-loaded-fries.png" },
       { id: "f2", name: "Garlic Butter Fries", price: "499", category: "Fries", description: "Tossed in rich garlic butter perfection" },
-      { id: "f3", name: "Classic Fries", price: "379", category: "Fries", description: "Crispy golden classic fries done right" },
+      { id: "f3", name: "Classic Fries", price: "379", category: "Fries", description: "Crispy golden classic fries done right", image: "/menu-classic-fries.png" },
     ]
   },
   {
@@ -139,10 +139,10 @@ export const menuCategories: MenuCategory[] = [
     name: "Shakes",
     icon: "🥤",
     items: [
-      { id: "sh1", name: "Blueberry Shake", price: "499", category: "Shakes", description: "Thick blueberry goodness in every sip" },
+      { id: "sh1", name: "Blueberry Shake", price: "499", category: "Shakes", description: "Thick blueberry goodness in every sip", image: "/menu-blueberry-shake.png" },
       { id: "sh2", name: "Strawberry Shake", price: "499", category: "Shakes", description: "Fresh strawberry blended to perfection" },
       { id: "sh3", name: "Vanilla Ice Cream Shake", price: "499", category: "Shakes", description: "Classic vanilla cream shake" },
-      { id: "sh4", name: "Caramel Crunch", price: "499", category: "Shakes", description: "Caramel shake with a satisfying crunch" },
+      { id: "sh4", name: "Caramel Crunch", price: "499", category: "Shakes", description: "Caramel shake with a satisfying crunch", image: "/menu-caramel-crunch.png" },
     ]
   },
   {
@@ -198,6 +198,6 @@ export const featuredItems: MenuItem[] = [
   { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Silky Alfredo pasta elevated with premium black truffle — an indulgence unlike any other" },
   { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection" },
   { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony" },
-  { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Crispy fries loaded with premium toppings, cheese drizzle, and signature sauces" },
+  { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Crispy fries loaded with premium toppings, cheese drizzle, and signature sauces", image: "/menu-prime-loaded-fries.png" },
   { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Vibrant tropical passion fruit blended with fresh mint and lime for the perfect refresh" },
 ];
