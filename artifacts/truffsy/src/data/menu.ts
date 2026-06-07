@@ -68,9 +68,9 @@ export const menuCategories: MenuCategory[] = [
     name: "Beef Burgers",
     icon: "🍔",
     items: [
-      { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger with truffle sauce — the crown jewel" },
+      { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger with truffle sauce — the crown jewel", image: "/menu-truffle-melt.png" },
       { id: "bb2", name: "Prime Melt", price: "829", category: "Beef Burgers", description: "Premium beef patty with melted cheese blend", image: "/menu-prime-melt.png" },
-      { id: "bb3", name: "Smock Melt", price: "829", category: "Beef Burgers", description: "Smoky beef patty with bold toppings" },
+      { id: "bb3", name: "Smock Melt", price: "829", category: "Beef Burgers", description: "Smoky beef patty with bold toppings", image: "/menu-smock-melt.png" },
     ]
   },
   {
@@ -79,8 +79,8 @@ export const menuCategories: MenuCategory[] = [
     icon: "🍔",
     items: [
       { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy chicken elevated with premium truffle sauce" },
-      { id: "cb2", name: "Flame Chick", price: "729", category: "Chicken Burgers", description: "Flame-grilled chicken with smoky spice" },
-      { id: "cb3", name: "Gold Chick", price: "679", category: "Chicken Burgers", description: "Golden crispy chicken with signature seasoning" },
+      { id: "cb2", name: "Flame Chick", price: "729", category: "Chicken Burgers", description: "Flame-grilled chicken with smoky spice", image: "/menu-flame-chick.png" },
+      { id: "cb3", name: "Gold Chick", price: "679", category: "Chicken Burgers", description: "Golden crispy chicken with signature seasoning", image: "/menu-gold-chick.png" },
     ]
   },
   {
@@ -116,7 +116,7 @@ export const menuCategories: MenuCategory[] = [
     name: "Cold Coffee",
     icon: "🧋",
     items: [
-      { id: "cc1", name: "Spanish Latte", price: "499", category: "Cold Coffee", description: "Chilled espresso with sweet condensed milk" },
+      { id: "cc1", name: "Spanish Latte", price: "499", category: "Cold Coffee", description: "Chilled espresso with sweet condensed milk", image: "/menu-spanish-latte.png" },
       { id: "cc2", name: "Vanilla Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced vanilla espresso — silky and refreshing" },
       { id: "cc3", name: "Caramel Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced caramel espresso delight" },
       { id: "cc4", name: "Hazelnut Latte (Cold)", price: "499", category: "Cold Coffee", description: "Iced hazelnut espresso — bold and nutty" },
@@ -194,7 +194,7 @@ export const menuCategories: MenuCategory[] = [
 ];
 
 export const featuredItems: MenuItem[] = [
-  { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger crowned with premium truffle sauce and aged cheese — the pinnacle of TRUFFSY craftsmanship" },
+  { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger crowned with premium truffle sauce and aged cheese — the pinnacle of TRUFFSY craftsmanship", image: "/menu-truffle-melt.png" },
   { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Silky Alfredo pasta elevated with premium black truffle — an indulgence unlike any other", image: "/menu-truffle-alfredo.png" },
   { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection" },
   { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony" },
