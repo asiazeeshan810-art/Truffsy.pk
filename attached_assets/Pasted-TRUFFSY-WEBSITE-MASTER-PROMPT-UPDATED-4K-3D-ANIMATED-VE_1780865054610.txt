@@ -1,0 +1,687 @@
+TRUFFSY WEBSITE MASTER PROMPT (UPDATED 4K 3D ANIMATED VERSION)
+
+Create a premium, luxury, modern restaurant website for TRUFFSY. This is a high-end burger, coffee, and truffle-themed restaurant brand located in Cloud Tower, B-17 Islamabad, Pakistan.
+
+IMPORTANT DESIGN RULES
+
+Do NOT generate your own logo.
+
+I will provide the official TRUFFSY logo.
+
+I will provide the official TRUFFSY brand text separately.
+
+Use ONLY the provided logo and brand text.
+
+Do NOT create alternative branding.
+
+Do NOT use placeholder branding.
+
+WEBSITE COLOR SYSTEM
+
+I will provide the final color palette.
+
+All website elements, backgrounds, gradients, animations, buttons, hover effects, cards, and sections must follow the exact colors I provide.
+
+Do not choose your own colors.
+
+WEBSITE QUALITY
+
+This must feel like a world-class luxury restaurant website.
+
+Inspiration level:
+
+Apple
+
+Tesla
+
+Ferrari
+
+McLaren
+
+Rolls Royce
+
+Awwwards-winning websites
+
+The website should look like a premium international brand, not a typical restaurant website.
+
+4K VISUAL EXPERIENCE
+
+The website must be designed for:
+
+4K displays
+
+Desktop
+
+Mobile
+
+Tablet
+
+Large screens
+
+Use:
+
+Ultra-HD imagery
+
+Glassmorphism
+
+Luxury shadows
+
+Smooth gradients
+
+Premium typography
+
+Cinematic effects
+
+The website should feel like a next-generation restaurant experience.
+
+FULL 3D EXPERIENCE
+
+The website should contain advanced 3D effects:
+
+Hero Section
+
+3D rotating premium burger
+
+Floating ingredients
+
+Depth effects
+
+Mouse movement parallax
+
+Smooth motion interactions
+
+Coffee Section
+
+3D coffee cup
+
+Floating coffee beans
+
+Steam animations
+
+Interactive hover effects
+
+Truffle Section
+
+Luxury truffle showcase
+
+Floating particles
+
+Premium lighting effects
+
+3D product presentation
+
+Menu Cards
+
+3D hover animations
+
+Tilt effects
+
+Smooth transitions
+
+Interactive depth
+
+ANIMATION REQUIREMENTS
+
+The entire website should feel alive.
+
+Animations
+
+Smooth scrolling
+
+Fade-in animations
+
+Slide animations
+
+Floating effects
+
+Parallax effects
+
+Hover animations
+
+Mouse tracking effects
+
+Scroll-triggered animations
+
+Section reveal animations
+
+Smooth page transitions
+
+Premium Motion
+
+Every section should animate beautifully.
+
+No static sections.
+
+The website should feel modern and luxurious.
+
+WEBSITE STRUCTURE
+
+1. Hero Section
+
+Include:
+
+Logo
+
+Brand name
+
+Luxury headline
+
+Call-to-action buttons
+
+Buttons:
+
+Order Now
+
+View Menu
+
+Background:
+
+Full-screen animated 3D scene
+
+Premium particles
+
+Floating food elements
+
+2. About TRUFFSY
+
+Story section featuring:
+
+Premium dining experience
+
+Gourmet burgers
+
+Specialty coffee
+
+Truffle-inspired identity
+
+Luxury layout with animations.
+
+3. Featured Products
+
+Showcase:
+
+Best-selling burgers
+
+Premium coffees
+
+Signature items
+
+Use:
+
+3D cards
+
+Hover effects
+
+Animations
+
+4. Complete Menu Section
+
+Display ALL menu categories and products.
+
+Organize menu professionally.
+
+Include:
+
+Product image
+
+Name
+
+Description
+
+Price
+
+Use animated luxury cards.
+
+MENU
+
+Use the complete menu I provide.
+
+Do not remove any items.
+
+Do not add any fake menu items.
+
+5. Why Choose TRUFFSY
+
+Animated feature cards.
+
+Examples:
+
+Premium Ingredients
+
+Fresh Preparation
+
+Signature Recipes
+
+Luxury Experience
+
+Fast Delivery
+
+Exceptional Quality
+
+6. Gallery Section
+
+Use ONLY images provided by me.
+
+Never generate your own food photos.
+
+Features:
+
+Masonry layout
+
+Animated gallery
+
+Lightbox viewing
+
+Hover effects
+
+7. Customer Reviews
+
+Premium testimonials section.
+
+Include:
+
+Star ratings
+
+Customer reviews
+
+Smooth animations
+
+8. Contact Section
+
+Restaurant Information:
+
+TRUFFSY
+
+Cloud Tower
+
+B-17 Islamabad
+
+Pakistan
+
+Display:
+
+Location
+
+Contact details
+
+WhatsApp button
+
+Opening hours
+
+ORDERING SYSTEM
+
+The website must include a complete ordering system.
+
+Cart
+
+Customers can:
+
+Add items
+
+Increase quantity
+
+Decrease quantity
+
+Remove items
+
+Customer Details Form
+
+Before checkout, customer must enter:
+
+Full Name
+
+Phone Number
+
+Complete Address
+
+House Number
+
+Area
+
+City
+
+Special Instructions
+
+All fields should be required.
+
+CHECKOUT FLOW
+
+Step 1:
+
+Customer adds products.
+
+Step 2:
+
+Customer opens cart.
+
+Step 3:
+
+Customer fills delivery details.
+
+Step 4:
+
+Checkout page.
+
+PAYMENT METHOD
+
+ONLY:
+
+Cash on Delivery
+
+No online payment gateway.
+
+No credit card payment.
+
+No Stripe.
+
+No PayPal.
+
+No Easypaisa.
+
+No JazzCash.
+
+No bank integration.
+
+Only Cash on Delivery.
+
+WHATSAPP ORDER SYSTEM
+
+After checkout:
+
+Generate a complete order summary automatically.
+
+Send customer directly to WhatsApp.
+
+WhatsApp Number:
+
+03092020200
+
+The generated message must include:
+
+Customer name
+
+Phone number
+
+Full address
+
+House number
+
+Ordered items
+
+Quantities
+
+Total bill
+
+Special instructions
+
+Then automatically open WhatsApp chat with:
+
+03092020200
+
+IMPORTANT CUSTOMER NOTICE
+
+On the final checkout page display a visible notice:
+
+"Orders are confirmed through WhatsApp. Please review your details carefully before placing your order."
+
+SEO REQUIREMENTS
+
+Complete SEO optimization.
+
+Include:
+
+Meta titles
+
+Meta descriptions
+
+Open Graph tags
+
+Structured data
+
+Restaurant schema markup
+
+Sitemap generation
+
+Fast indexing support
+
+PERFORMANCE
+
+Despite heavy animations, website must remain fast.
+
+Requirements:
+
+Lazy loading
+
+Image optimization
+
+Fast loading
+
+Mobile optimization
+
+Core Web Vitals optimization
+
+RESPONSIVE DESIGN
+
+Perfect experience on:
+
+Mobile
+
+Tablet
+
+Laptop
+
+Desktop
+
+4K monitors
+
+FINAL REQUIREMENTS
+
+Luxury premium design
+
+4K visual quality
+
+Advanced 3D experience
+
+Full animations throughout website
+
+Use ONLY my logo
+
+Use ONLY my brand text
+
+Use ONLY my provided images
+
+Use ONLY my menu items and prices
+
+Full cart functionality
+
+Customer details form before checkout
+
+Cash on Delivery only
+
+WhatsApp order integration to 03092020200
+
+SEO optimized
+
+Fast loading
+
+Modern Awwwards-level design
+
+Premium user experience from start to finish
+
+Make TRUFFSY look like a world-class luxury food brand rather than a typical local restaurant website.  OFFICIAL TRUFFSY MENU
+
+STARTERS
+
+Club Sandwich — Rs. 599
+
+Flip Strips — Rs. 599
+
+Quesadilla — Rs. 599
+
+PASTA
+
+Alfredo Royal — Rs. 1099
+
+Truffle Alfredo — Rs. 1199
+
+SAMOSA
+
+2 Samosa Serving — Rs. 349
+
+4 Samosa Serving — Rs. 549
+
+Samosa Box (12 Samosas + 3 Sauces) — Rs. 1999
+
+WINGS (6 PIECES)
+
+Honey Garlic Wings — Rs. 899
+
+Buffalo Wings — Rs. 899
+
+WRAPS
+
+Chicken Garlic Wrap — Rs. 499
+
+Cajun Chicken Wrap — Rs. 499
+
+BEEF BURGERS
+
+Truffle Melt — Rs. 999
+
+Prime Melt — Rs. 829
+
+Smock Melt — Rs. 829
+
+CHICKEN BURGERS
+
+Truffle Chick — Rs. 779
+
+Flame Chick — Rs. 729
+
+Gold Chick — Rs. 679
+
+FRIES
+
+Prime Loaded Fries — Rs. 799
+
+Garlic Butter Fries — Rs. 499
+
+Classic Fries — Rs. 379
+
+HOT COFFEE
+
+Cappuccino — Rs. 399 / 549
+
+Café Latte — Rs. 399 / 549
+
+Hazelnut Latte — Rs. 499 / 599
+
+Caramel Latte — Rs. 499 / 599
+
+Vanilla Latte — Rs. 499 / 599
+
+Irish Nut Cream — Rs. 499 / 599
+
+Hot Chocolate — Rs. 299 / 349
+
+White Mocha — Rs. 349 / 499
+
+Americano — Rs. 299 / 399
+
+Espresso Single — Rs. 199
+
+Espresso Double — Rs. 249
+
+COLD COFFEE
+
+Spanish Latte — Rs. 499
+
+Vanilla Latte — Rs. 499
+
+Caramel Latte — Rs. 499
+
+Hazelnut Latte — Rs. 499
+
+TEA
+
+Karak Tea — Rs. 149
+
+Creamy Tea — Rs. 199
+
+Green Tea — Rs. 99
+
+Peach Ice Tea — Rs. 399
+
+Mint Margarita — Rs. 399
+
+SHAKES
+
+Blueberry Shake — Rs. 499
+
+Strawberry Shake — Rs. 499
+
+Vanilla Ice Cream Shake — Rs. 499
+
+Caramel Crunch — Rs. 499
+
+CHILLERS
+
+Peach Chiller — Rs. 399
+
+Blackberry Chiller — Rs. 399
+
+Mango Chiller — Rs. 399
+
+MOJITOS
+
+Blueberry Mojito — Rs. 399
+
+Passion Fruit Mojito — Rs. 399
+
+Raspberry Mojito — Rs. 399
+
+DRINKS
+
+Cola Can — Rs. 199
+
+Sprite Can — Rs. 199
+
+Cola 500ml — Rs. 249
+
+Sprite 500ml — Rs. 249
+
+Water — Rs. 100
+
+ADD-ONS
+
+Beef Patty — Rs. 249
+
+Chicken Patty — Rs. 199
+
+Cheese — Rs. 99
+
+Vegetables — Rs. 49
+
+Sauce — Rs. 79
+
+Truffle Sauce — Rs. 149
+
+Truffle Oil — Rs. 399
+
+IMPORTANT:
+
+Use this menu exactly as provided.
+
+Do not modify item names.
+
+Do not modify prices.
+
+Do not add products.
+
+Do not remove products.
+
+Every menu item must be available for ordering and checkout.
+
+Menu categories should be displayed with premium animated 3D cards and luxury UI styling.                                                                                                                                                                 IMPORTANT COLOR RULE:
+
+Use ONLY the color palette provided by me. Do not introduce, generate, suggest, or use any additional colors anywhere on the website. All backgrounds, gradients, buttons, animations, text accents, hover effects, 3D elements, cards, sections, icons, and visual effects must strictly follow the exact colors I provide. The website's entire visual identity must be built exclusively around my supplied color palette.

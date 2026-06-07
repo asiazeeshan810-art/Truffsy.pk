@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "TRUFFSY"
+version = "1.0.0"
+id = "artifacts/truffsy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23057
+
+[services.development]
+run = "pnpm --filter @workspace/truffsy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/truffsy", "run", "build" ]
+publicDir = "artifacts/truffsy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23057"
+BASE_PATH = "/"
