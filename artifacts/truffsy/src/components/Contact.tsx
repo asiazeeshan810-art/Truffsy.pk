@@ -32,7 +32,7 @@ export default function Contact() {
             variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7 } } }}
             className="text-center mb-16"
           >
-            <p className="text-gold text-sm tracking-[0.3em] uppercase font-medium mb-4">Visit Us</p>
+            <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Visit Us</p>
             <h2 className="section-title text-4xl md:text-5xl text-white mb-4">
               Find <span className="text-gradient-orange">TRUFFSY</span>
             </h2>
@@ -75,7 +75,7 @@ export default function Contact() {
             >
               <div className="luxury-card p-8 h-full flex flex-col gap-6">
                 <div>
-                  <p className="text-gold text-sm tracking-[0.3em] uppercase font-medium mb-3">Order Info</p>
+                  <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-3">Order Info</p>
                   <h3 className="section-title text-2xl text-white mb-4">Cash on Delivery</h3>
                   <p className="text-white/50 text-sm leading-relaxed">
                     All orders are placed via WhatsApp and delivered with Cash on Delivery. No online payment required. Simple, fast, and trusted.

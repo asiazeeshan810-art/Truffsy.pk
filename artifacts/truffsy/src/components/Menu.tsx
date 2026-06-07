@@ -74,10 +74,10 @@ export default function Menu() {
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
         >
           <motion.div variants={fadeUp} className="text-center mb-14">
-            <p className="text-gold text-sm tracking-[0.3em] uppercase font-medium mb-4">Complete Menu</p>
+            <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Complete Menu</p>
             <h2 className="section-title text-4xl md:text-5xl text-white mb-4">
               Every <span className="text-gradient-orange">Craving</span>,{" "}
-              <span className="text-gradient-gold">Covered</span>
+              <span className="text-white">Covered</span>
             </h2>
             <p className="text-white/50 max-w-xl mx-auto">Explore our full menu and add your favorites directly to your cart.</p>
           </motion.div>

@@ -41,7 +41,7 @@ export default function FeaturedProducts() {
           <motion.div variants={fadeUp} className="text-center mb-16">
             <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Chef's Selection</p>
             <h2 className="section-title text-4xl md:text-5xl text-white mb-4">
-              Featured <span className="text-gradient-gold">Signatures</span>
+              Featured <span className="text-gradient-orange">Signatures</span>
             </h2>
             <p className="text-white/50 max-w-xl mx-auto">Our most celebrated creations — the dishes and drinks that define TRUFFSY.</p>
           </motion.div>
@@ -60,7 +60,7 @@ export default function FeaturedProducts() {
                       {categoryIcons[item.category] || "✨"}
                     </motion.div>
                     <div className="absolute top-4 right-4">
-                      <span className="glass px-3 py-1 rounded-full text-xs text-gold font-medium tracking-wider">{item.category}</span>
+                      <span className="glass px-3 py-1 rounded-full text-xs text-orange font-medium tracking-wider">{item.category}</span>
                     </div>
                     {item.name.toLowerCase().includes("truffle") && (
                       <div className="absolute top-4 left-4">

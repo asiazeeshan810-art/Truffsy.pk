@@ -24,7 +24,7 @@ function ParticleField() {
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
-            background: p.id % 3 === 0 ? "#E8500A" : p.id % 3 === 1 ? "#C9A96E" : "#ffffff",
+            background: p.id % 3 === 0 ? "#E8500A" : p.id % 3 === 1 ? "#FF7A38" : "#ffffff",
             opacity: p.opacity,
           }}
           animate={{
@@ -124,7 +124,7 @@ export default function Hero() {
 
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-10" style={{ background: "#E8500A" }} />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-8" style={{ background: "#C9A96E" }} />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-8" style={{ background: "#FF7A38" }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 pt-24 pb-16 w-full">
@@ -154,7 +154,7 @@ export default function Hero() {
               <span className="text-gradient-orange">Truffle</span>
               <br />
               Meets{" "}
-              <span className="text-gradient-gold">Luxury</span>
+              <span className="text-white">Luxury</span>
             </motion.h1>
 
             <motion.p

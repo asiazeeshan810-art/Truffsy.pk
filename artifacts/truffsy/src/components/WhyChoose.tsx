@@ -17,7 +17,7 @@ export default function WhyChoose() {
   return (
     <section className="py-28 relative overflow-hidden" style={{ background: "#080808" }}>
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-5" style={{ background: "radial-gradient(circle, #E8500A, #C9A96E)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-5" style={{ background: "radial-gradient(circle, #E8500A, #FF7A38)" }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
@@ -34,7 +34,7 @@ export default function WhyChoose() {
             <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Why TRUFFSY</p>
             <h2 className="section-title text-4xl md:text-5xl text-white mb-4">
               Beyond a Restaurant.<br />
-              <span className="text-gradient-gold">A Standard.</span>
+              <span className="text-gradient-orange">A Standard.</span>
             </h2>
             <p className="text-white/50 max-w-xl mx-auto">Everything we do is with purpose. Here's why our guests keep coming back.</p>
           </motion.div>

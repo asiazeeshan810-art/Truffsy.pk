@@ -43,10 +43,10 @@ export default function Gallery() {
             variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7 } } }}
             className="text-center mb-14"
           >
-            <p className="text-gold text-sm tracking-[0.3em] uppercase font-medium mb-4">Visual Feast</p>
+            <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Visual Feast</p>
             <h2 className="section-title text-4xl md:text-5xl text-white mb-4">
               The <span className="text-gradient-orange">TRUFFSY</span>{" "}
-              <span className="text-gradient-gold">Gallery</span>
+              <span className="text-gradient-orange">Gallery</span>
             </h2>
             <p className="text-white/50 max-w-lg mx-auto">A visual journey through our finest creations — every dish, a work of art.</p>
           </motion.div>
@@ -72,7 +72,7 @@ export default function Gallery() {
                       {item.emoji}
                     </div>
                     <p className="text-white font-semibold text-sm text-center">{item.label}</p>
-                    <span className="glass px-2 py-0.5 rounded-full text-xs text-gold mt-2">{item.category}</span>
+                    <span className="glass px-2 py-0.5 rounded-full text-xs text-orange mt-2">{item.category}</span>
                   </div>
                   <div className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center" style={{ background: "rgba(232,80,10,0.15)" }}>
                     <span className="text-white text-xs font-medium tracking-wider uppercase bg-black/40 px-3 py-1 rounded-full">View</span>
@@ -104,7 +104,7 @@ export default function Gallery() {
             >
               <div className="text-9xl mb-6" style={{ filter: "drop-shadow(0 8px 24px rgba(232,80,10,0.4))" }}>{selected.emoji}</div>
               <h3 className="text-white text-2xl font-bold font-display mb-2">{selected.label}</h3>
-              <span className="glass px-3 py-1 rounded-full text-sm text-gold">{selected.category}</span>
+              <span className="glass px-3 py-1 rounded-full text-sm text-orange">{selected.category}</span>
               <button
                 onClick={() => setSelected(null)}
                 className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors cursor-pointer"

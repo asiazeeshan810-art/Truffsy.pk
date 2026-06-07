@@ -34,7 +34,7 @@ export default function About() {
           animate={inView ? "visible" : "hidden"}
         >
           <motion.div variants={fadeUp} className="text-center mb-20">
-            <p className="text-gold text-sm tracking-[0.3em] uppercase font-medium mb-4">Our Story</p>
+            <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Our Story</p>
             <h2 className="section-title text-4xl md:text-5xl lg:text-6xl text-white mb-6">
               Born from a <span className="text-gradient-orange">Passion</span>
               <br />for Premium Dining
@@ -60,10 +60,10 @@ export default function About() {
             <div className="absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl opacity-10" style={{ background: "#E8500A", transform: "translate(30%, -30%)" }} />
             <div className="grid md:grid-cols-2 gap-10 items-center relative z-10">
               <div>
-                <p className="text-gold text-sm tracking-[0.3em] uppercase font-medium mb-4">Our Philosophy</p>
+                <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Our Philosophy</p>
                 <h3 className="section-title text-3xl md:text-4xl text-white mb-6">
                   Every bite tells a story.<br />
-                  <span className="text-gradient-gold">Every sip, a memory.</span>
+                  <span className="text-gradient-orange">Every sip, a memory.</span>
                 </h3>
                 <p className="text-white/55 leading-relaxed">
                   We believe that food is more than sustenance — it is an experience. At TRUFFSY, we source the finest ingredients and pair them with techniques inspired by the world's best kitchens. The result is a menu that feels both familiar and extraordinary.

@@ -41,7 +41,7 @@ export default function Reviews() {
             <p className="text-orange text-sm tracking-[0.3em] uppercase font-medium mb-4">Guest Reviews</p>
             <h2 className="section-title text-4xl md:text-5xl text-white mb-4">
               Words from Our{" "}
-              <span className="text-gradient-gold">Guests</span>
+              <span className="text-gradient-orange">Guests</span>
             </h2>
             <div className="flex items-center justify-center gap-3 mt-4">
               <Stars count={5} />

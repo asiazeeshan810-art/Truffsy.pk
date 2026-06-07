@@ -43,7 +43,7 @@
   --secondary-foreground: 0 0% 90%;
   --muted: 0 0% 12%;
   --muted-foreground: 0 0% 55%;
-  --accent: 38 65% 57%;
+  --accent: 18 90% 47%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 75% 55%;
   --destructive-foreground: 0 0% 100%;
@@ -53,7 +53,6 @@
   --radius: 0.75rem;
 
   --truffsy-orange: #E8500A;
-  --truffsy-gold: #C9A96E;
   --truffsy-dark: #080808;
   --truffsy-surface: #111111;
   --truffsy-card: #1A1A1A;
@@ -74,13 +73,11 @@
   .font-display { font-family: 'Playfair Display', Georgia, serif; }
 
   .text-orange { color: var(--truffsy-orange); }
-  .text-gold { color: var(--truffsy-gold); }
   .bg-orange { background-color: var(--truffsy-orange); }
   .bg-surface { background-color: var(--truffsy-surface); }
   .bg-card-dark { background-color: var(--truffsy-card); }
 
   .border-orange { border-color: var(--truffsy-orange); }
-  .border-gold { border-color: var(--truffsy-gold); }
 
   .glass {
     background: rgba(255,255,255,0.04);
@@ -100,10 +97,6 @@
     background: linear-gradient(135deg, #E8500A 0%, #FF7A38 100%);
   }
 
-  .gradient-gold {
-    background: linear-gradient(135deg, #C9A96E 0%, #F0D08A 100%);
-  }
-
   .text-gradient-orange {
     background: linear-gradient(135deg, #E8500A, #FF7A38);
     -webkit-background-clip: text;
@@ -111,8 +104,8 @@
     background-clip: text;
   }
 
-  .text-gradient-gold {
-    background: linear-gradient(135deg, #C9A96E, #F0D08A, #C9A96E);
+  .text-gradient-white {
+    background: linear-gradient(135deg, #ffffff, #cccccc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -176,9 +169,6 @@
     box-shadow: 0 0 30px rgba(232, 80, 10, 0.3), 0 0 60px rgba(232, 80, 10, 0.1);
   }
 
-  .glow-gold {
-    box-shadow: 0 0 30px rgba(201, 169, 110, 0.3), 0 0 60px rgba(201, 169, 110, 0.1);
-  }
 }
 
 @keyframes floating {
