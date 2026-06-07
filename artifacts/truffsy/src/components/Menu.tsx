@@ -33,57 +33,61 @@ function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.3 }}
-      whileHover={{ y: -6 }}
-      className="group relative flex flex-col rounded-[1.75rem] overflow-hidden"
-      style={{ background: "rgba(0,0,0,0.2)", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 10px 30px rgba(0,0,0,0.18)" }}
+      className="group relative flex flex-col items-center text-center px-2 pt-2 pb-6"
     >
-      {/* Visual */}
-      <div
-        className="relative h-44 flex items-center justify-center overflow-hidden"
-        style={{ background: "radial-gradient(120% 120% at 50% 0%, rgba(255,140,40,0.28) 0%, rgba(0,0,0,0.28) 75%)" }}
+      {/* Floating product visual */}
+      <motion.div
+        whileHover={{ y: -10, scale: 1.04 }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        className="relative flex items-center justify-center h-52 w-full"
       >
+        {/* soft ground shadow under the floating item */}
+        <span
+          aria-hidden
+          className="absolute bottom-2 w-28 h-4 rounded-[50%] blur-md transition-all duration-500 group-hover:w-24 group-hover:opacity-60"
+          style={{ background: "rgba(0,0,0,0.35)" }}
+        />
         {item.image ? (
           <img
             src={item.image}
             alt={item.name}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.08]"
+            className="relative max-h-52 w-auto max-w-full object-contain"
+            style={{ filter: "drop-shadow(0 22px 26px rgba(0,0,0,0.4))" }}
           />
         ) : (
-          <span className="text-6xl transition-transform duration-500 group-hover:scale-110" style={{ filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.35))" }}>
+          <span
+            className="relative text-[6.5rem] leading-none"
+            style={{ filter: "drop-shadow(0 16px 22px rgba(0,0,0,0.4))" }}
+          >
             {icon}
           </span>
         )}
+      </motion.div>
 
-        {/* Price badge */}
-        <div
-          className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide backdrop-blur-sm"
-          style={{ background: "rgba(255,255,255,0.95)", color: "var(--t-orange)" }}
-        >
-          Rs. {item.price}{item.priceAlt && <span className="text-orange-400/70 font-bold"> / {item.priceAlt}</span>}
-        </div>
-      </div>
+      {/* Details */}
+      <h4 className="text-white font-bold text-lg leading-snug mt-4">{item.name}</h4>
+      {item.description && (
+        <p className="text-white/60 text-xs leading-relaxed mt-1.5 line-clamp-2 max-w-[16rem]">{item.description}</p>
+      )}
 
-      {/* Body */}
-      <div className="flex flex-col flex-1 p-5">
-        <h4 className="text-white font-bold text-base leading-snug">{item.name}</h4>
-        {item.description && (
-          <p className="text-white/55 text-xs leading-relaxed mt-1.5 line-clamp-2">{item.description}</p>
+      <p className="text-white font-extrabold text-lg mt-2">
+        Rs. {item.price}
+        {item.priceAlt && <span className="text-white/55 font-bold text-sm"> / {item.priceAlt}</span>}
+      </p>
+
+      <button
+        onClick={handleAdd}
+        className={`mt-3 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-bold text-sm cursor-pointer transition-all duration-300 ${
+          added ? "bg-green-400 text-white" : "btn-white hover:opacity-90"
+        }`}
+      >
+        {added ? (
+          <>Added <Check size={16} /></>
+        ) : (
+          <>Add to Cart <Plus size={16} /></>
         )}
-
-        <button
-          onClick={handleAdd}
-          className={`mt-4 w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm cursor-pointer transition-all duration-300 ${
-            added ? "bg-green-400 text-white" : "btn-white hover:opacity-90"
-          }`}
-        >
-          {added ? (
-            <>Added <Check size={16} /></>
-          ) : (
-            <>Add to Cart <Plus size={16} /></>
-          )}
-        </button>
-      </div>
+      </button>
     </motion.div>
   );
 }
