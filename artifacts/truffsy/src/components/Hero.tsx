@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 import { useState, useEffect } from "react";
 
-const spring = { type: "spring", stiffness: 80, damping: 18, mass: 1.1 };
+const spring = { type: "spring" as const, stiffness: 80, damping: 18, mass: 1.1 };
 
 const ALL_IMAGES = [
   { src: "/product-latte.png",     alt: "Truffsy Latte" },
@@ -108,7 +108,7 @@ export default function Hero() {
     return () => timers.forEach(clearInterval);
   }, []);
 
-  const textEase = [0.22, 1, 0.36, 1];
+  const textEase = [0.22, 1, 0.36, 1] as const;
 
   return (
     <section
@@ -205,9 +205,10 @@ export default function Hero() {
               fontSize: "clamp(3rem, 10.5vw, 7.5rem)",
               fontWeight: 900,
               color: "#fff",
-              lineHeight: 1.04,
+              lineHeight: 1.08,
               letterSpacing: "-0.025em",
               textShadow: "0 6px 40px rgba(0,0,0,0.22)",
+              paddingBottom: "0.14em",
             }}
           >
             Taste the<br />Luxury.

@@ -33,7 +33,7 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+        transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as const }}
         className={`w-full transition-all duration-400 ${
           scrolled ? "navbar-blur shadow-lg py-3" : "bg-transparent py-4"
         }`}

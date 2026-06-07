@@ -25,7 +25,7 @@ export default function Cart() {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ duration: 0.38, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: 0.38, ease: [0.25, 0.46, 0.45, 0.94] as const }}
               className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md flex flex-col"
               style={{ background: "var(--t-orange-dark)", borderLeft: "1px solid rgba(255,255,255,0.1)" }}
             >
@@ -39,7 +39,7 @@ export default function Cart() {
                     </span>
                   )}
                 </div>
-                <button onClick={() => setIsOpen(false)} className="text-white/50 hover:text-white transition-colors cursor-pointer">
+                <button onClick={() => setIsOpen(false)} aria-label="Close cart" className="text-white/50 hover:text-white transition-colors cursor-pointer">
                   <X size={22} />
                 </button>
               </div>
@@ -85,6 +85,7 @@ export default function Cart() {
                           <div className="flex items-center gap-1.5 flex-shrink-0">
                             <button
                               onClick={() => updateQty(item.id, -1)}
+                              aria-label={`Decrease ${item.name} quantity`}
                               className="w-7 h-7 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer"
                               style={{ background: "rgba(255,255,255,0.12)" }}
                             >
@@ -93,6 +94,7 @@ export default function Cart() {
                             <span className="text-white font-bold text-sm w-5 text-center">{item.quantity}</span>
                             <button
                               onClick={() => updateQty(item.id, 1)}
+                              aria-label={`Increase ${item.name} quantity`}
                               className="w-7 h-7 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer"
                               style={{ background: "rgba(255,255,255,0.12)" }}
                             >
@@ -100,6 +102,7 @@ export default function Cart() {
                             </button>
                             <button
                               onClick={() => removeItem(item.id)}
+                              aria-label={`Remove ${item.name} from cart`}
                               className="w-7 h-7 rounded-full flex items-center justify-center text-white/30 hover:text-red-300 transition-colors cursor-pointer ml-0.5"
                             >
                               <Trash2 size={11} />

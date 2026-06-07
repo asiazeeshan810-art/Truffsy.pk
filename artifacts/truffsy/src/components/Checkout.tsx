@@ -30,6 +30,7 @@ export default function Checkout({ onClose }: CheckoutProps) {
   };
 
   const handleSubmit = () => {
+    if (items.length === 0) return;
     if (!validate()) return;
     const orderLines = items.map(i => `• ${i.name} x${i.quantity} = Rs. ${Number(i.price) * i.quantity}`).join("\n");
     const message = encodeURIComponent(
@@ -52,9 +53,9 @@ ${form.instructions ? `\n*Special Instructions:*\n${form.instructions}` : ""}
 
 _Order placed via TRUFFSY Website_`
     );
+    window.open(`https://wa.me/923092020200?text=${message}`, "_blank");
     setPlaced(true);
     setTimeout(() => {
-      window.open(`https://wa.me/923092020200?text=${message}`, "_blank");
       clearCart();
       onClose();
     }, 2000);
@@ -85,13 +86,13 @@ _Order placed via TRUFFSY Website_`
       <motion.div
         initial={{ scale: 0.9, opacity: 0, y: 30 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+        transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as const }}
         className="w-full max-w-lg rounded-3xl overflow-hidden mb-8"
         style={{ background: "var(--t-orange-dark)", border: "1px solid rgba(255,255,255,0.12)" }}
       >
         <div className="flex items-center justify-between p-6" style={{ borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
           <h2 className="text-white font-bold text-xl">Delivery Details</h2>
-          <button onClick={onClose} className="text-white/50 hover:text-white cursor-pointer transition-colors">
+          <button onClick={onClose} aria-label="Close checkout" className="text-white/50 hover:text-white cursor-pointer transition-colors">
             <X size={22} />
           </button>
         </div>
