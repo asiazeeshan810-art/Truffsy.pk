@@ -40,9 +40,9 @@ export const menuCategories: MenuCategory[] = [
     name: "Samosa",
     icon: "🔺",
     items: [
-      { id: "sm1", name: "2 Samosa Serving", price: "349", category: "Samosa", description: "Two perfectly crispy samosas with chutney" },
-      { id: "sm2", name: "4 Samosa Serving", price: "549", category: "Samosa", description: "Four golden samosas with signature sauces" },
-      { id: "sm3", name: "Samosa Box (12 + 3 Sauces)", price: "1999", category: "Samosa", description: "Party box of 12 samosas with 3 premium sauces" },
+      { id: "sm1", name: "2 Samosa Serving", price: "349", category: "Samosa", description: "Two perfectly crispy samosas with chutney", image: "/menu-2-samosa.png" },
+      { id: "sm2", name: "4 Samosa Serving", price: "549", category: "Samosa", description: "Four golden samosas with signature sauces", image: "/menu-4-samosa.png" },
+      { id: "sm3", name: "Samosa Box (12 + 3 Sauces)", price: "1999", category: "Samosa", description: "Party box of 12 samosas with 3 premium sauces", image: "/menu-samosa-box.png" },
     ]
   },
   {
@@ -50,8 +50,8 @@ export const menuCategories: MenuCategory[] = [
     name: "Wings",
     icon: "🍗",
     items: [
-      { id: "w1", name: "Honey Garlic Wings", price: "899", category: "Wings", description: "6 pieces — sweet honey meets bold garlic" },
-      { id: "w2", name: "Buffalo Wings", price: "899", category: "Wings", description: "6 pieces — classic buffalo heat and tang" },
+      { id: "w1", name: "Honey Garlic Wings", price: "899", category: "Wings", description: "6 pieces — sweet honey meets bold garlic", image: "/menu-honey-garlic-wings.png" },
+      { id: "w2", name: "Buffalo Wings", price: "899", category: "Wings", description: "6 pieces — classic buffalo heat and tang", image: "/menu-buffalo-wings.png" },
     ]
   },
   {
