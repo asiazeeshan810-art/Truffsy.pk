@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, Check } from "lucide-react";
 import { menuCategories } from "@/data/menu";
 import { useCart } from "@/context/CartContext";
 import type { MenuItem } from "@/data/menu";
@@ -13,50 +13,77 @@ const fadeUp = {
 function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  }, []);
 
   const handleAdd = () => {
     addItem(item);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = setTimeout(() => setAdded(false), 1400);
   };
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 22 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.28 }}
-      className="t-card p-4 flex items-center gap-4 group"
+      transition={{ duration: 0.3 }}
+      whileHover={{ y: -6 }}
+      className="group relative flex flex-col rounded-[1.75rem] overflow-hidden"
+      style={{ background: "rgba(0,0,0,0.2)", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 10px 30px rgba(0,0,0,0.18)" }}
     >
+      {/* Visual */}
       <div
-        className="flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center"
-        style={{ background: "rgba(0,0,0,0.18)" }}
+        className="relative h-44 flex items-center justify-center overflow-hidden"
+        style={{ background: "radial-gradient(120% 120% at 50% 0%, rgba(255,140,40,0.28) 0%, rgba(0,0,0,0.28) 75%)" }}
       >
         {item.image ? (
-          <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
+          <img
+            src={item.image}
+            alt={item.name}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.08]"
+          />
         ) : (
-          <span className="text-3xl">{icon}</span>
+          <span className="text-6xl transition-transform duration-500 group-hover:scale-110" style={{ filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.35))" }}>
+            {icon}
+          </span>
         )}
-      </div>
-      <div className="flex-1 min-w-0">
-        <h4 className="text-white font-semibold text-sm truncate">{item.name}</h4>
-        {item.description && (
-          <p className="text-white/50 text-xs leading-relaxed mt-0.5 line-clamp-2">{item.description}</p>
-        )}
-        <div className="flex items-baseline gap-1 mt-1.5">
-          <span className="text-white font-bold text-sm">Rs. {item.price}</span>
-          {item.priceAlt && <span className="text-white/40 text-xs">/ Rs. {item.priceAlt}</span>}
+
+        {/* Price badge */}
+        <div
+          className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide backdrop-blur-sm"
+          style={{ background: "rgba(255,255,255,0.95)", color: "var(--t-orange)" }}
+        >
+          Rs. {item.price}{item.priceAlt && <span className="text-orange-400/70 font-bold"> / {item.priceAlt}</span>}
         </div>
       </div>
-      <button
-        onClick={handleAdd}
-        className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 font-bold text-xs ${
-          added ? "bg-green-400 text-white scale-110" : "btn-white"
-        }`}
-      >
-        {added ? "✓" : <Plus size={15} />}
-      </button>
+
+      {/* Body */}
+      <div className="flex flex-col flex-1 p-5">
+        <h4 className="text-white font-bold text-base leading-snug">{item.name}</h4>
+        {item.description && (
+          <p className="text-white/55 text-xs leading-relaxed mt-1.5 line-clamp-2">{item.description}</p>
+        )}
+
+        <button
+          onClick={handleAdd}
+          className={`mt-4 w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm cursor-pointer transition-all duration-300 ${
+            added ? "bg-green-400 text-white" : "btn-white hover:opacity-90"
+          }`}
+        >
+          {added ? (
+            <>Added <Check size={16} /></>
+          ) : (
+            <>Add to Cart <Plus size={16} /></>
+          )}
+        </button>
+      </div>
     </motion.div>
   );
 }
@@ -141,7 +168,7 @@ export default function Menu() {
                     <p className="text-lg">No items found for "{search}"</p>
                   </div>
                 ) : (
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <AnimatePresence>
                       {filtered.map(item => <MenuItemCard key={item.id} item={item} icon={current?.icon ?? "🍽️"} />)}
                     </AnimatePresence>
