@@ -170,11 +170,11 @@ export const menuCategories: MenuCategory[] = [
     name: "Drinks",
     icon: "🥫",
     items: [
-      { id: "dr1", name: "Cola Can", price: "199", category: "Drinks", description: "Chilled cola in a can" },
-      { id: "dr2", name: "Sprite Can", price: "199", category: "Drinks", description: "Refreshing sprite in a can" },
-      { id: "dr3", name: "Cola 500ml", price: "249", category: "Drinks", description: "Cola — the big bottle" },
-      { id: "dr4", name: "Sprite 500ml", price: "249", category: "Drinks", description: "Sprite — the big bottle" },
-      { id: "dr5", name: "Water", price: "100", category: "Drinks", description: "Pure mineral water" },
+      { id: "dr1", name: "Cola Can", price: "199", category: "Drinks", description: "Chilled cola in a can", image: "/menu-cola-can.png" },
+      { id: "dr2", name: "Sprite Can", price: "199", category: "Drinks", description: "Refreshing sprite in a can", image: "/menu-sprite-can.png" },
+      { id: "dr3", name: "Cola 500ml", price: "249", category: "Drinks", description: "Cola — the big bottle", image: "/menu-cola-500.png" },
+      { id: "dr4", name: "Sprite 500ml", price: "249", category: "Drinks", description: "Sprite — the big bottle", image: "/menu-sprite-500.png" },
+      { id: "dr5", name: "Water", price: "100", category: "Drinks", description: "Pure mineral water", image: "/menu-water.png" },
     ]
   },
   {
