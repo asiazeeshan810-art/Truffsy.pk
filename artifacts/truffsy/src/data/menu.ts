@@ -150,9 +150,9 @@ export const menuCategories: MenuCategory[] = [
     name: "Chillers",
     icon: "🧊",
     items: [
-      { id: "ch1", name: "Peach Chiller", price: "399", category: "Chillers", description: "Icy cold peach refreshment" },
-      { id: "ch2", name: "Blackberry Chiller", price: "399", category: "Chillers", description: "Bold blackberry in a frosty blend" },
-      { id: "ch3", name: "Mango Chiller", price: "399", category: "Chillers", description: "Tropical mango chilled to perfection" },
+      { id: "ch1", name: "Peach Chiller", price: "399", category: "Chillers", description: "Icy cold peach refreshment", image: "/menu-peach-chiller.png" },
+      { id: "ch2", name: "Blackberry Chiller", price: "399", category: "Chillers", description: "Bold blackberry in a frosty blend", image: "/menu-blackberry-chiller.png" },
+      { id: "ch3", name: "Mango Chiller", price: "399", category: "Chillers", description: "Tropical mango chilled to perfection", image: "/menu-mango-chiller.png" },
     ]
   },
   {
