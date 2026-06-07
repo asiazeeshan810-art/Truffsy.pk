@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingCart, Menu, X } from "lucide-react";
+import { ShoppingCart, Menu, X, Phone } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
@@ -9,21 +9,21 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
+    const handleScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const links = [
-    { label: "About", href: "#about" },
+    { label: "Home", href: "#home" },
     { label: "Menu", href: "#menu" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Reviews", href: "#reviews" },
+    { label: "Our Story", href: "#about" },
     { label: "Contact", href: "#contact" },
   ];
 
   const scrollTo = (href: string) => {
     setMobileOpen(false);
+    if (href === "#home") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -31,57 +31,69 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        initial={{ y: -100, opacity: 0 }}
+        initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? "glass-dark py-3 shadow-2xl" : "bg-transparent py-5"
+        transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
+          scrolled ? "navbar-blur shadow-lg py-3" : "bg-transparent py-4"
         }`}
+        style={{ borderBottom: scrolled ? "1px solid rgba(255,255,255,0.1)" : "none" }}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 group" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-            <div className="relative">
-              <img src="/logo-icon.jpg" alt="TRUFFSY" className="w-10 h-10 rounded-full object-cover ring-2 ring-orange/40 group-hover:ring-orange/80 transition-all duration-300" />
-              <div className="absolute inset-0 rounded-full bg-orange/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </div>
-            <span className="text-white font-bold text-xl tracking-widest font-display">TRUFFSY</span>
-          </a>
+          {/* Logo */}
+          <button onClick={() => scrollTo("#home")} className="flex items-center gap-2.5 group cursor-pointer">
+            <img
+              src="/logo-icon.jpg"
+              alt="TRUFFSY"
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-white/30 group-hover:ring-white/60 transition-all duration-300"
+            />
+            <span className="text-white font-bold text-lg tracking-widest">TRUFFSY</span>
+          </button>
 
-          <div className="hidden md:flex items-center gap-8">
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-7">
             {links.map(link => (
               <button
                 key={link.href}
                 onClick={() => scrollTo(link.href)}
-                className="text-white/70 hover:text-orange transition-colors duration-300 text-sm font-medium tracking-wider uppercase cursor-pointer"
+                className="text-white/85 hover:text-white transition-colors duration-200 text-sm font-medium cursor-pointer"
               >
                 {link.label}
               </button>
             ))}
           </div>
 
+          {/* Right Actions */}
           <div className="flex items-center gap-3">
+            <a
+              href="tel:03092020200"
+              className="hidden lg:flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium transition-colors duration-200"
+            >
+              <Phone size={14} />
+              0309-2020200
+            </a>
             <button
               onClick={() => setIsOpen(true)}
-              className="relative btn-orange px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold cursor-pointer"
+              className="relative btn-white px-4 py-2 rounded-full flex items-center gap-2 text-sm cursor-pointer"
             >
-              <ShoppingCart size={16} />
-              <span className="hidden sm:inline">Cart</span>
+              <ShoppingCart size={15} />
+              <span>Cart</span>
               {count > 0 && (
                 <motion.span
                   key={count}
-                  initial={{ scale: 0.5 }}
+                  initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="absolute -top-2 -right-2 bg-white text-orange text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center"
+                  className="absolute -top-1.5 -right-1.5 bg-orange-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center"
                 >
                   {count}
                 </motion.span>
               )}
             </button>
             <button
-              className="md:hidden text-white p-2 cursor-pointer"
+              className="md:hidden text-white p-1.5 cursor-pointer"
               onClick={() => setMobileOpen(!mobileOpen)}
             >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -90,17 +102,18 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed inset-0 z-40 glass-dark flex flex-col items-center justify-center gap-8"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25 }}
+            className="fixed top-[60px] left-0 right-0 z-40 flex flex-col gap-1 p-4"
+            style={{ background: "rgba(200,70,0,0.97)", backdropFilter: "blur(20px)" }}
           >
             {links.map(link => (
               <button
                 key={link.href}
                 onClick={() => scrollTo(link.href)}
-                className="text-white text-2xl font-medium tracking-wider font-display cursor-pointer hover:text-orange transition-colors duration-300"
+                className="text-white text-base font-medium py-3 px-4 rounded-xl hover:bg-white/10 transition-colors text-left cursor-pointer"
               >
                 {link.label}
               </button>
