@@ -218,3 +218,76 @@
   position: absolute;
   pointer-events: none;
 }
+
+/* ── 3D perspective grid scrolling toward viewer ── */
+@keyframes grid-scroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 80px; }
+}
+
+@keyframes grid-glow {
+  0%, 100% { opacity: 0.18; }
+  50%       { opacity: 0.28; }
+}
+
+.hero-grid-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-grid-3d-inner {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  bottom: -20%;
+  transform: rotateX(55deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: grid-scroll 2.5s linear infinite, grid-glow 4s ease-in-out infinite;
+}
+
+/* Fade mask — shows grid at bottom, hides toward top and very bottom edge */
+.hero-grid-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(232,88,0,1)   0%,
+    rgba(232,88,0,0.75) 42%,
+    rgba(204,74,0,0.15) 72%,
+    rgba(184,64,0,0.55) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Product float bob ── */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0px) rotate(var(--rot)); }
+  50%       { transform: translateY(-14px) rotate(var(--rot)); }
+}
+
+.product-float {
+  animation: float-bob 3.6s ease-in-out infinite;
+}
+
+/* ── Orb pulse ── */
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.18; }
+  50%       { transform: scale(1.15); opacity: 0.28; }
+}
+
+.hero-orb {
+  border-radius: 50%;
+  filter: blur(90px);
+  position: absolute;
+  pointer-events: none;
+  animation: orb-pulse 6s ease-in-out infinite;
+}
