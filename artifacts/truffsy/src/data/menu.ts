@@ -182,13 +182,13 @@ export const menuCategories: MenuCategory[] = [
     name: "Add-Ons",
     icon: "➕",
     items: [
-      { id: "ao1", name: "Beef Patty", price: "249", category: "Add-Ons", description: "Extra premium beef patty" },
-      { id: "ao2", name: "Chicken Patty", price: "199", category: "Add-Ons", description: "Extra crispy chicken patty" },
-      { id: "ao3", name: "Cheese", price: "99", category: "Add-Ons", description: "Melted premium cheese" },
-      { id: "ao4", name: "Vegetables", price: "49", category: "Add-Ons", description: "Fresh premium vegetables" },
-      { id: "ao5", name: "Sauce", price: "79", category: "Add-Ons", description: "Signature TRUFFSY sauce" },
-      { id: "ao6", name: "Truffle Sauce", price: "149", category: "Add-Ons", description: "Luxurious premium truffle sauce" },
-      { id: "ao7", name: "Truffle Oil", price: "399", category: "Add-Ons", description: "Premium black truffle oil" },
+      { id: "ao1", name: "Beef Patty", price: "249", category: "Add-Ons", description: "Extra premium beef patty", image: "/menu-beef-patty.png" },
+      { id: "ao2", name: "Chicken Patty", price: "199", category: "Add-Ons", description: "Extra crispy chicken patty", image: "/menu-chicken-patty.png" },
+      { id: "ao3", name: "Cheese", price: "99", category: "Add-Ons", description: "Melted premium cheese", image: "/menu-cheese.png" },
+      { id: "ao4", name: "Vegetables", price: "49", category: "Add-Ons", description: "Fresh premium vegetables", image: "/menu-vegetables.png" },
+      { id: "ao5", name: "Sauce", price: "79", category: "Add-Ons", description: "Signature TRUFFSY sauce", image: "/menu-sauce.png" },
+      { id: "ao6", name: "Truffle Sauce", price: "149", category: "Add-Ons", description: "Luxurious premium truffle sauce", image: "/menu-truffle-sauce.png" },
+      { id: "ao7", name: "Truffle Oil", price: "399", category: "Add-Ons", description: "Premium black truffle oil", image: "/menu-truffle-oil.png" },
     ]
   },
 ];
