@@ -13,7 +13,13 @@ const fadeUp = {
 function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) setImgLoaded(true);
+  }, []);
 
   useEffect(() => () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -48,13 +54,27 @@ function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
           style={{ background: "rgba(0,0,0,0.35)" }}
         />
         {item.image ? (
-          <img
-            src={item.image}
-            alt={item.name}
-            loading="lazy"
-            className="relative h-full w-full object-contain"
-            style={{ filter: "drop-shadow(0 22px 26px rgba(0,0,0,0.4))" }}
-          />
+          <>
+            {!imgLoaded && (
+              <span
+                aria-hidden
+                className="menu-img-skeleton absolute h-36 w-36"
+              />
+            )}
+            <img
+              ref={imgRef}
+              src={item.image}
+              alt={item.name}
+              loading="lazy"
+              onLoad={() => setImgLoaded(true)}
+              className="relative h-full w-full object-contain transition-all duration-500 ease-out"
+              style={{
+                filter: "drop-shadow(0 22px 26px rgba(0,0,0,0.4))",
+                opacity: imgLoaded ? 1 : 0,
+                transform: imgLoaded ? "scale(1)" : "scale(0.88)",
+              }}
+            />
+          </>
         ) : (
           <span
             className="relative text-[6.5rem] leading-none"
