@@ -100,7 +100,7 @@ export const menuCategories: MenuCategory[] = [
     items: [
       { id: "hc1", name: "Cappuccino", price: "399", priceAlt: "549", category: "Hot Coffee", description: "Perfectly balanced espresso with velvety milk foam", image: "/menu-cappuccino.png" },
       { id: "hc2", name: "Café Latte", price: "399", priceAlt: "549", category: "Hot Coffee", description: "Smooth espresso with steamed silk milk", image: "/menu-cafe-latte.png" },
-      { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut meets premium espresso" },
+      { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut meets premium espresso", image: "/menu-hazelnut-latte.png" },
       { id: "hc4", name: "Caramel Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Sweet caramel drizzled over lush espresso", image: "/menu-caramel-latte.png" },
       { id: "hc5", name: "Vanilla Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Soft vanilla essence with bold espresso", image: "/menu-vanilla-latte.png" },
       { id: "hc6", name: "Irish Nut Cream", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Indulgent Irish nut cream coffee experience", image: "/menu-irish-nut-cream.png" },
@@ -197,7 +197,7 @@ export const featuredItems: MenuItem[] = [
   { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger crowned with premium truffle sauce and aged cheese — the pinnacle of TRUFFSY craftsmanship", image: "/menu-truffle-melt.png" },
   { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Silky Alfredo pasta elevated with premium black truffle — an indulgence unlike any other", image: "/menu-truffle-alfredo.png" },
   { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection", image: "/menu-truffle-chick.png" },
-  { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony" },
+  { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony", image: "/menu-hazelnut-latte.png" },
   { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Crispy fries loaded with premium toppings, cheese drizzle, and signature sauces", image: "/menu-prime-loaded-fries.png" },
   { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Vibrant tropical passion fruit blended with fresh mint and lime for the perfect refresh", image: "/menu-passion-fruit-mojito.png" },
 ];
