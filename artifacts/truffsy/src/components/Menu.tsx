@@ -45,7 +45,7 @@ function MenuItemCard({ item, icon, index }: { item: MenuItem; icon: string; ind
       <motion.div
         whileHover={{ y: -10, scale: 1.04 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="relative flex items-center justify-center h-52 w-full"
+        className="relative flex items-center justify-center h-48 w-48 mx-auto"
       >
         {/* soft ground shadow under the floating item */}
         <span
