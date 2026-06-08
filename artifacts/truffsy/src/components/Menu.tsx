@@ -52,7 +52,7 @@ function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
             src={item.image}
             alt={item.name}
             loading="lazy"
-            className="relative max-h-52 w-auto max-w-full object-contain"
+            className="relative h-full w-full object-contain"
             style={{ filter: "drop-shadow(0 22px 26px rgba(0,0,0,0.4))" }}
           />
         ) : (
