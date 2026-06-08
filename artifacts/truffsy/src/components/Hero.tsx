@@ -222,7 +222,7 @@ export default function Hero() {
               paddingBottom: "0.14em",
             }}
           >
-            Taste the<br />Luxury.
+Muffled Truffle<br />Affair
           </motion.h1>
         </div>
 
