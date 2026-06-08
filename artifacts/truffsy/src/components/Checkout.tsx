@@ -48,7 +48,7 @@ City: ${form.city}
 ${orderLines}
 
 *Total: Rs. ${total}*
-*Payment: Cash on Delivery*
+*Payment: Cash on Delivery (online payment available at doorstep)*
 ${form.instructions ? `\n*Special Instructions:*\n${form.instructions}` : ""}
 
 _Order placed via TRUFFSY Website_`
@@ -129,6 +129,13 @@ _Order placed via TRUFFSY Website_`
                   <span className="text-white font-bold text-lg">Rs. {total}</span>
                 </div>
                 <p className="text-white/35 text-xs mt-1">Payment: Cash on Delivery</p>
+              </div>
+
+              <div className="rounded-2xl p-4 mb-5 flex items-start gap-3" style={{ background: "rgba(37,211,102,0.12)", border: "1px solid rgba(37,211,102,0.3)" }}>
+                <MessageCircle size={16} className="text-green-300 flex-shrink-0 mt-0.5" />
+                <p className="text-white/80 text-xs leading-relaxed">
+                  <span className="text-white font-semibold">Prefer to pay online?</span> No problem — you can pay online right at your doorstep when the delivery arrives. Just let our rider know.
+                </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
