@@ -1,6 +1,7 @@
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
+import { Pause, Play } from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -52,6 +53,98 @@ function RevealImage({
         />
       </motion.div>
     </div>
+  );
+}
+
+/* Reveal-on-scroll video with clip wipe + subtle parallax, autoplays muted on loop */
+function RevealVideo({
+  src,
+  label,
+  caption,
+  className = "",
+  parallax = 40,
+  delay = 0,
+}: {
+  src: string;
+  label: string;
+  caption: string;
+  className?: string;
+  parallax?: number;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [parallax, -parallax]);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const onScreen = useInView(ref, { margin: "-15% 0px -15% 0px" });
+  const [paused, setPaused] = useState(false);
+
+  /* Play only while visible & not user-paused; respect reduced-motion */
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (onScreen && !paused && !reduceMotion) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [onScreen, paused, reduceMotion]);
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 60 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.8, ease, delay }}
+      className={`relative overflow-hidden rounded-3xl group ${className}`}
+    >
+      <motion.div
+        initial={{ clipPath: "inset(100% 0 0 0)" }}
+        animate={inView ? { clipPath: "inset(0% 0 0 0)" } : {}}
+        transition={{ duration: 1, ease, delay: delay + 0.1 }}
+        className="w-full h-full"
+      >
+        <motion.video
+          ref={videoRef}
+          src={src}
+          style={{ y: reduceMotion ? 0 : y }}
+          initial={{ scale: 1.2 }}
+          animate={inView ? { scale: 1 } : {}}
+          transition={{ duration: 1.4, ease, delay }}
+          className="w-full h-full object-cover"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      </motion.div>
+      {/* gradient + label overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "linear-gradient(to top, rgba(120,40,0,0.78) 0%, rgba(120,40,0,0.08) 38%, transparent 60%)" }}
+      />
+      {/* Play / pause control */}
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-label={paused ? "Play video" : "Pause video"}
+        className="absolute top-4 right-4 z-10 flex items-center justify-center rounded-full text-white transition-all duration-200 hover:scale-110 cursor-pointer"
+        style={{ width: 40, height: 40, background: "rgba(0,0,0,0.4)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.25)" }}
+      >
+        {paused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
+      </button>
+      <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 pointer-events-none">
+        <p className="text-white/65 text-[0.65rem] md:text-xs tracking-[0.3em] uppercase font-bold mb-1.5">{label}</p>
+        <p className="text-white font-bold leading-snug" style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.1rem, 2.4vw, 1.6rem)" }}>
+          {caption}
+        </p>
+      </div>
+    </motion.div>
   );
 }
 
@@ -161,6 +254,41 @@ export default function About() {
             </div>
           </motion.div>
         </motion.div>
+
+        {/* ───── CRAFT IN MOTION (videos) ───── */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease }}
+          className="text-center mb-12 md:mb-16"
+        >
+          <p className="text-white/60 text-xs tracking-[0.4em] uppercase font-bold mb-5">Craft in Motion</p>
+          <h3 className="section-title text-white mb-5" style={{ fontSize: "clamp(2rem, 5vw, 3.4rem)", lineHeight: 1.1 }}>
+            Watch the artistry<br />come to life
+          </h3>
+          <p className="text-white/75 max-w-2xl mx-auto leading-relaxed" style={{ fontSize: "clamp(0.95rem, 2vw, 1.15rem)" }}>
+            From a sizzling sear to the slow pour of a perfect cup — this is the craft behind every TRUFFSY order, captured in our kitchen at Cloud Tower, B-17.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mb-20 md:mb-28 max-w-4xl mx-auto">
+          <RevealVideo
+            src="/story-beef.mp4"
+            label="The Burger"
+            caption="Turning beef into art"
+            className="aspect-[9/16]"
+            parallax={40}
+          />
+          <RevealVideo
+            src="/story-coffee.mp4"
+            label="The Coffee"
+            caption="The craft behind your cup"
+            className="aspect-[9/16]"
+            parallax={40}
+            delay={0.15}
+          />
+        </div>
 
         {/* ───── STATS BAR ───── */}
         <motion.div
