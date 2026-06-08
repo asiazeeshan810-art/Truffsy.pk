@@ -125,7 +125,7 @@ export default function Hero() {
     <section
       id="home"
       className="relative min-h-screen overflow-hidden flex items-center justify-center"
-      style={{ background: "linear-gradient(160deg, #FF7A00 0%, #E85800 45%, #C84000 100%)" }}
+      style={{ background: "linear-gradient(160deg, #FF7A00 0%, #E85800 45%, #C84000 100%)", paddingTop: 150, paddingBottom: 90 }}
     >
 
       {/* ══════════════════════════════════════
