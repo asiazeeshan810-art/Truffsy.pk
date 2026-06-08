@@ -178,33 +178,6 @@ export default function Hero() {
         className="relative flex flex-col items-center text-center px-4"
         style={{ zIndex: 10, maxWidth: 580 }}
       >
-        {/* Location pill */}
-        <motion.div
-          initial={{ opacity: 0, y: -24, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.65, ease: textEase, delay: 0.4 }}
-          style={{
-            background: "rgba(0,0,0,0.24)",
-            border: "1px solid rgba(255,255,255,0.28)",
-            borderRadius: 999,
-            padding: "6px 20px",
-            marginBottom: 22,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          <motion.span
-            animate={{ opacity: [1, 0.3, 1] }}
-            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", flexShrink: 0 }}
-          />
-          <span style={{ color: "rgba(255,255,255,0.92)", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>
-            Cloud Tower · B-17 Islamabad
-          </span>
-        </motion.div>
-
         {/* Headline — each word cascades in */}
         <div style={{ overflow: "hidden", marginBottom: "0.3rem" }}>
           <motion.h1
@@ -294,6 +267,33 @@ Muffled Truffle<br />Affair
               <div style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", marginTop: 2 }}>{s.label}</div>
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Location pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, ease: textEase, delay: 1.7 }}
+          style={{
+            background: "rgba(0,0,0,0.24)",
+            border: "1px solid rgba(255,255,255,0.28)",
+            borderRadius: 999,
+            padding: "6px 20px",
+            marginTop: 32,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            backdropFilter: "blur(8px)",
+          }}
+        >
+          <motion.span
+            animate={{ opacity: [1, 0.3, 1] }}
+            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+            style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", flexShrink: 0 }}
+          />
+          <span style={{ color: "rgba(255,255,255,0.92)", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            Cloud Tower · B-17 Islamabad
+          </span>
         </motion.div>
       </div>
 
