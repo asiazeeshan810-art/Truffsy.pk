@@ -1,0 +1,1 @@
+- [Framer scroll in Canvas iframe](framer-scroll-in-canvas-iframe.md) — useScroll parallax freezes in the non-scrolling Canvas preview; use useInView + CSS animation for guaranteed motion.

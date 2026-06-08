@@ -1,4 +1,4 @@
-import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { Pause, Play } from "lucide-react";
@@ -12,74 +12,65 @@ const fadeUp = {
 
 const stagger = { visible: { transition: { staggerChildren: 0.14 } } };
 
-/* Reveal-on-scroll image with subtle parallax + clip wipe */
+/* Reveal-on-view image: clip-wipe entrance + continuous ken-burns drift */
 function RevealImage({
   src,
   alt,
   className = "",
-  parallax = 40,
   delay = 0,
 }: {
   src: string;
   alt: string;
   className?: string;
-  parallax?: number;
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [parallax, -parallax]);
+  const reduceMotion = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        initial={{ clipPath: "inset(100% 0 0 0)" }}
+        initial={reduceMotion ? false : { clipPath: "inset(100% 0 0 0)" }}
         animate={inView ? { clipPath: "inset(0% 0 0 0)" } : {}}
         transition={{ duration: 1, ease, delay }}
         className="w-full h-full"
       >
-        <motion.img
-          src={src}
-          alt={alt}
-          style={{ y }}
-          initial={{ scale: 1.25 }}
-          animate={inView ? { scale: 1 } : {}}
+        <motion.div
+          initial={reduceMotion ? false : { scale: 1.25, y: 30 }}
+          animate={inView ? { scale: 1, y: 0 } : {}}
           transition={{ duration: 1.4, ease, delay }}
-          className="w-full h-full object-cover"
-        />
+          className="w-full h-full"
+        >
+          <img
+            src={src}
+            alt={alt}
+            className={`w-full h-full object-cover ${reduceMotion ? "" : "story-kenburns"}`}
+            style={{ animationDelay: `${delay + 1.2}s` }}
+          />
+        </motion.div>
       </motion.div>
     </div>
   );
 }
 
-/* Reveal-on-scroll video with clip wipe + subtle parallax, autoplays muted on loop */
+/* Reveal-on-view video with clip wipe; autoplays muted on loop while on screen */
 function RevealVideo({
   src,
   label,
   caption,
   className = "",
-  parallax = 40,
   delay = 0,
 }: {
   src: string;
   label: string;
   caption: string;
   className?: string;
-  parallax?: number;
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [parallax, -parallax]);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const onScreen = useInView(ref, { margin: "-15% 0px -15% 0px" });
   const [paused, setPaused] = useState(false);
@@ -98,13 +89,13 @@ function RevealVideo({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 60 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 60 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease, delay }}
       className={`relative overflow-hidden rounded-3xl group ${className}`}
     >
       <motion.div
-        initial={{ clipPath: "inset(100% 0 0 0)" }}
+        initial={reduceMotion ? false : { clipPath: "inset(100% 0 0 0)" }}
         animate={inView ? { clipPath: "inset(0% 0 0 0)" } : {}}
         transition={{ duration: 1, ease, delay: delay + 0.1 }}
         className="w-full h-full"
@@ -112,8 +103,7 @@ function RevealVideo({
         <motion.video
           ref={videoRef}
           src={src}
-          style={{ y: reduceMotion ? 0 : y }}
-          initial={{ scale: 1.2 }}
+          initial={reduceMotion ? false : { scale: 1.2 }}
           animate={inView ? { scale: 1 } : {}}
           transition={{ duration: 1.4, ease, delay }}
           className="w-full h-full object-cover"
@@ -203,12 +193,11 @@ export default function About() {
             src="/story-dining3.jpg"
             alt="TRUFFSY sunlit dining room"
             className="col-span-12 md:col-span-7 rounded-3xl"
-            parallax={50}
           />
           {/* Two stacked right */}
           <div className="col-span-12 md:col-span-5 grid grid-rows-2 gap-4 md:gap-5">
-            <RevealImage src="/story-dining2.jpg" alt="Intimate booth seating" className="rounded-3xl" parallax={30} delay={0.1} />
-            <RevealImage src="/story-dining1.jpg" alt="Moody evening ambience" className="rounded-3xl" parallax={30} delay={0.2} />
+            <RevealImage src="/story-dining2.jpg" alt="Intimate booth seating" className="rounded-3xl" delay={0.1} />
+            <RevealImage src="/story-dining1.jpg" alt="Moody evening ambience" className="rounded-3xl" delay={0.2} />
           </div>
         </div>
 
@@ -236,7 +225,7 @@ export default function About() {
           variants={stagger}
           className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-20 md:mb-28"
         >
-          <RevealImage src="/story-kitchen.jpg" alt="TRUFFSY professional kitchen" className="rounded-3xl aspect-[4/3]" parallax={45} />
+          <RevealImage src="/story-kitchen.jpg" alt="TRUFFSY professional kitchen" className="rounded-3xl aspect-[4/3]" />
           <motion.div variants={fadeUp}>
             <p className="text-white/60 text-xs tracking-[0.35em] uppercase font-bold mb-4">Behind the Pass</p>
             <h3 className="section-title text-white mb-5" style={{ fontSize: "clamp(1.8rem, 4.5vw, 3rem)", lineHeight: 1.12 }}>
@@ -278,17 +267,39 @@ export default function About() {
             label="The Burger"
             caption="Turning beef into art"
             className="aspect-[9/16]"
-            parallax={40}
           />
           <RevealVideo
             src="/story-coffee.mp4"
             label="The Coffee"
             caption="The craft behind your cup"
             className="aspect-[9/16]"
-            parallax={40}
             delay={0.15}
           />
         </div>
+
+        {/* ───── PHRASE BESIDE PICTURE (below videos) ───── */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={stagger}
+          className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-20 md:mb-28"
+        >
+          <RevealImage
+            src="/story-dining2.jpg"
+            alt="Guests savouring the moment at TRUFFSY"
+            className="rounded-3xl aspect-[4/3]"
+          />
+          <motion.div variants={fadeUp}>
+            <p className="text-white/60 text-xs tracking-[0.35em] uppercase font-bold mb-4">Beyond the Plate</p>
+            <h3 className="section-title text-white mb-5" style={{ fontSize: "clamp(1.8rem, 4.5vw, 3rem)", lineHeight: 1.12 }}>
+              Slow down.<br />Savour the affair.
+            </h3>
+            <p className="text-white/75 leading-relaxed" style={{ fontSize: "clamp(0.95rem, 2vw, 1.1rem)" }}>
+              Behind every video is a feeling we serve on a plate — warm light, the hum of conversation, and that first unforgettable bite. At TRUFFSY, you don't just eat. You linger, you indulge, and you leave with a story.
+            </p>
+          </motion.div>
+        </motion.div>
 
         {/* ───── STATS BAR ───── */}
         <motion.div
@@ -325,7 +336,7 @@ export default function About() {
               From the signature coral mark to the warm orange that defines us — every cup, every bag, every detail of TRUFFSY is designed to feel as premium as it tastes. "Muffle Truffle Affair" isn't just a tagline, it's a promise.
             </p>
           </motion.div>
-          <RevealImage src="/story-brand.jpg" alt="TRUFFSY brand packaging" className="rounded-3xl aspect-[4/3] order-1 md:order-2" parallax={45} />
+          <RevealImage src="/story-brand.jpg" alt="TRUFFSY brand packaging" className="rounded-3xl aspect-[4/3] order-1 md:order-2" />
         </motion.div>
 
         {/* ───── WIDE CLOSING IMAGE ───── */}
@@ -333,7 +344,6 @@ export default function About() {
           src="/story-dining4.jpg"
           alt="TRUFFSY full dining hall"
           className="rounded-3xl aspect-[21/9]"
-          parallax={60}
         />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
