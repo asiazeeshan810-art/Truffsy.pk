@@ -6,20 +6,29 @@ import { useState, useEffect } from "react";
 const spring = { type: "spring" as const, stiffness: 80, damping: 18, mass: 1.1 };
 
 const ALL_IMAGES = [
-  { src: "/product-latte.png",     alt: "Truffsy Latte" },
-  { src: "/product-iced.png",      alt: "Iced Coffee" },
-  { src: "/product-beef.png",      alt: "Beef Burger" },
-  { src: "/product-chicken.png",   alt: "Chicken Burger" },
-  { src: "/product-caramel.png",   alt: "Caramel Shake" },
-  { src: "/product-blueberry.png", alt: "Blueberry Shake" },
-  { src: "/product-loaded.png",    alt: "Loaded Fries" },
+  { src: "/menu-truffle-melt.png",        alt: "Truffle Melt Burger" },
+  { src: "/menu-blueberry-shake.png",     alt: "Blueberry Shake" },
+  { src: "/menu-mango-chiller.png",       alt: "Mango Chiller" },
+  { src: "/menu-caramel-latte.png",       alt: "Caramel Latte" },
+  { src: "/menu-truffle-chick.png",       alt: "Truffle Chick Burger" },
+  { src: "/menu-strawberry-shake.png",    alt: "Strawberry Shake" },
+  { src: "/menu-peach-chiller.png",       alt: "Peach Chiller" },
+  { src: "/menu-white-mocha.png",         alt: "White Mocha" },
+  { src: "/menu-prime-loaded-fries.png",  alt: "Loaded Fries" },
+  { src: "/menu-passion-fruit-mojito.png", alt: "Passion Fruit Mojito" },
+  { src: "/menu-club-sandwich.png",       alt: "Club Sandwich" },
+  { src: "/menu-vanilla-latte.png",       alt: "Vanilla Latte" },
+  { src: "/menu-honey-garlic-wings.png",  alt: "Honey Garlic Wings" },
+  { src: "/menu-blueberry-mojito.png",    alt: "Blueberry Mojito" },
+  { src: "/menu-quesadilla.png",          alt: "Quesadilla" },
+  { src: "/menu-hazelnut-latte-cold.png", alt: "Iced Hazelnut Latte" },
 ];
 
 const CORNER_POOLS = [
-  [0, 4, 1, 6],
-  [1, 5, 3, 0],
-  [2, 6, 4, 1],
-  [3, 0, 5, 2],
+  [0, 1, 2, 3],
+  [4, 5, 6, 7],
+  [8, 9, 10, 11],
+  [12, 13, 14, 15],
 ];
 
 const CORNER_STYLES: React.CSSProperties[] = [
@@ -62,7 +71,7 @@ function CornerImage({
       className="absolute pointer-events-none"
       style={{
         ...CORNER_STYLES[cornerIndex],
-        width: "clamp(140px, 19vw, 290px)",
+        width: "clamp(175px, 23vw, 360px)",
         zIndex: 2,
       }}
     >
