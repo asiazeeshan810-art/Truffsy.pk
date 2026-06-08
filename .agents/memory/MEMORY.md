@@ -1,1 +1,2 @@
 - [Framer scroll in Canvas iframe](framer-scroll-in-canvas-iframe.md) — useScroll parallax freezes in the non-scrolling Canvas preview; use useInView + CSS animation for guaranteed motion.
+- [Vercel Express deploy](vercel-express-deploy.md) — api-server deploys to Vercel via self-contained esbuild bundle to catch-all `api/[...path].mjs`; keep separate from Replit build.
