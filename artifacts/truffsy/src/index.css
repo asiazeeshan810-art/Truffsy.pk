@@ -278,6 +278,17 @@
   animation: float-bob 3.6s ease-in-out infinite;
 }
 
+/* ── Menu image gentle float ── */
+@keyframes menu-float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+
+.menu-float {
+  animation: menu-float 4s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* ── Menu image skeleton shimmer ── */
 @keyframes menu-shimmer {
   0%   { background-position: -180% 0; }

@@ -10,7 +10,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] as const } },
 };
 
-function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
+function MenuItemCard({ item, icon, index }: { item: MenuItem; icon: string; index: number }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
@@ -61,19 +61,24 @@ function MenuItemCard({ item, icon }: { item: MenuItem; icon: string }) {
                 className="menu-img-skeleton absolute h-36 w-36"
               />
             )}
-            <img
-              ref={imgRef}
-              src={item.image}
-              alt={item.name}
-              loading="lazy"
-              onLoad={() => setImgLoaded(true)}
-              className="relative h-full w-full object-contain transition-all duration-500 ease-out"
-              style={{
-                filter: "drop-shadow(0 22px 26px rgba(0,0,0,0.4))",
-                opacity: imgLoaded ? 1 : 0,
-                transform: imgLoaded ? "scale(1)" : "scale(0.88)",
-              }}
-            />
+            <div
+              className={imgLoaded ? "menu-float relative h-full w-full" : "relative h-full w-full"}
+              style={{ animationDelay: `${(index % 6) * 0.45}s` }}
+            >
+              <img
+                ref={imgRef}
+                src={item.image}
+                alt={item.name}
+                loading="lazy"
+                onLoad={() => setImgLoaded(true)}
+                className="h-full w-full object-contain transition-all duration-500 ease-out"
+                style={{
+                  filter: "drop-shadow(0 22px 26px rgba(0,0,0,0.4))",
+                  opacity: imgLoaded ? 1 : 0,
+                  transform: imgLoaded ? "scale(1)" : "scale(0.88)",
+                }}
+              />
+            </div>
           </>
         ) : (
           <span
@@ -194,7 +199,7 @@ export default function Menu() {
                 ) : (
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <AnimatePresence>
-                      {filtered.map(item => <MenuItemCard key={item.id} item={item} icon={current?.icon ?? "🍽️"} />)}
+                      {filtered.map((item, i) => <MenuItemCard key={item.id} item={item} icon={current?.icon ?? "🍽️"} index={i} />)}
                     </AnimatePresence>
                   </div>
                 )}
