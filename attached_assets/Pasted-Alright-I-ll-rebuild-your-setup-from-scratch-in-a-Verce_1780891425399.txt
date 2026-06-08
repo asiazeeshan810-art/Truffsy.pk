@@ -1,0 +1,148 @@
+Alright — I’ll rebuild your setup from scratch in a Vercel-safe way so these TypeScript + pino-http errors don’t come back.
+
+I’ll assume you’re using Node + Express (TypeScript).
+
+⸻
+
+🧱 1. Project Structure (clean Vercel version)
+
+truffsy/
+├── api/
+│   └── index.ts        ← Vercel entry point (IMPORTANT)
+├── src/
+│   └── app.ts          ← Express app logic
+├── package.json
+├── tsconfig.json
+└── vercel.json
+
+⸻
+
+📦 2. Install dependencies
+
+Run:
+
+npm install express pino-http
+npm install -D typescript @types/express @vercel/node
+
+⸻
+
+⚙️ 3. tsconfig.json (IMPORTANT FIX)
+
+Create / update:
+
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "rootDir": ".",
+    "outDir": "dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
+  }
+}
+
+⸻
+
+🧠 4. src/app.ts (your Express app)
+
+import express, { Request, Response } from "express";
+import pinoHttp from "pino-http";
+const app = express();
+// logger middleware
+const logger = pinoHttp();
+app.use(logger);
+app.use(express.json());
+app.get("/", (req: Request, res: Response) => {
+  res.json({ message: "Truffsy API running 🚀" });
+});
+export default app;
+
+⸻
+
+🚀 5. api/index.ts (Vercel entry file)
+
+THIS is what Vercel actually runs.
+
+import app from "../src/app";
+export default app;
+
+👉 No server.listen needed (Vercel handles it)
+
+⸻
+
+🌐 6. vercel.json
+
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.ts"
+    }
+  ]
+}
+
+⸻
+
+🔥 7. Fix for your original errors
+
+❌ pino-http error
+
+We fixed it by:
+
+import pinoHttp from "pino-http";
+const logger = pinoHttp();
+
+AND enabling:
+
+"esModuleInterop": true
+
+⸻
+
+❌ req / res any type error
+
+Fixed by:
+
+(req: Request, res: Response)
+
+⸻
+
+▶️ 8. Run locally
+
+npx tsc
+node dist/src/app.js
+
+OR for dev:
+
+npx ts-node src/app.ts
+
+⸻
+
+🚀 9. Deploy to Vercel
+
+vercel
+
+Then:
+
+vercel --prod
+
+⸻
+
+⚡ If you want next upgrade
+
+I can also help you add:
+
+* ￼ Custom domain (truffsy.com)
+* ￼ MongoDB / Supabase backend
+* ￼ Auth system
+* ￼ File upload (for your AI image project)
+* ￼ Full SaaS structure (subscriptions)
+
+Just tell me 👍
