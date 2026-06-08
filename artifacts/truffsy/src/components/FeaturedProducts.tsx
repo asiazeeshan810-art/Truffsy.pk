@@ -66,12 +66,26 @@ export default function FeaturedProducts() {
                     style={{ background: "rgba(0,0,0,0.15)" }}
                   >
                     <motion.div
-                      className="text-8xl"
+                      className="flex items-center justify-center"
                       animate={{ y: [0, -6, 0] }}
                       transition={{ duration: 4 + i * 0.3, repeat: Infinity, ease: "easeInOut" }}
-                      style={{ filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.3))" }}
                     >
-                      {categoryIcons[item.category] || "✨"}
+                      {item.image ? (
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          loading="lazy"
+                          className="max-h-40 w-auto max-w-full object-contain"
+                          style={{ filter: "drop-shadow(0 14px 22px rgba(0,0,0,0.4))" }}
+                        />
+                      ) : (
+                        <span
+                          className="text-8xl"
+                          style={{ filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.3))" }}
+                        >
+                          {categoryIcons[item.category] || "✨"}
+                        </span>
+                      )}
                     </motion.div>
                     {item.name.toLowerCase().includes("truffle") && (
                       <div className="absolute top-3 left-3">

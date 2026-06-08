@@ -78,7 +78,7 @@ export const menuCategories: MenuCategory[] = [
     name: "Chicken Burgers",
     icon: "🍔",
     items: [
-      { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy chicken elevated with premium truffle sauce" },
+      { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy chicken elevated with premium truffle sauce", image: "/menu-truffle-chick.png" },
       { id: "cb2", name: "Flame Chick", price: "729", category: "Chicken Burgers", description: "Flame-grilled chicken with smoky spice", image: "/menu-flame-chick.png" },
       { id: "cb3", name: "Gold Chick", price: "679", category: "Chicken Burgers", description: "Golden crispy chicken with signature seasoning", image: "/menu-gold-chick.png" },
     ]
@@ -196,7 +196,7 @@ export const menuCategories: MenuCategory[] = [
 export const featuredItems: MenuItem[] = [
   { id: "bb1", name: "Truffle Melt", price: "999", category: "Beef Burgers", description: "Our signature beef burger crowned with premium truffle sauce and aged cheese — the pinnacle of TRUFFSY craftsmanship", image: "/menu-truffle-melt.png" },
   { id: "p2", name: "Truffle Alfredo", price: "1199", category: "Pasta", description: "Silky Alfredo pasta elevated with premium black truffle — an indulgence unlike any other", image: "/menu-truffle-alfredo.png" },
-  { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection" },
+  { id: "cb1", name: "Truffle Chick", price: "779", category: "Chicken Burgers", description: "Crispy golden chicken patty finished with our signature truffle sauce — premium meets perfection", image: "/menu-truffle-chick.png" },
   { id: "hc3", name: "Hazelnut Latte", price: "499", priceAlt: "599", category: "Hot Coffee", description: "Rich hazelnut aroma meets our expertly pulled espresso in perfect harmony" },
   { id: "f1", name: "Prime Loaded Fries", price: "799", category: "Fries", description: "Crispy fries loaded with premium toppings, cheese drizzle, and signature sauces", image: "/menu-prime-loaded-fries.png" },
   { id: "mj2", name: "Passion Fruit Mojito", price: "399", category: "Mojitos", description: "Vibrant tropical passion fruit blended with fresh mint and lime for the perfect refresh", image: "/menu-passion-fruit-mojito.png" },
